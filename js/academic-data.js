@@ -1,5 +1,20 @@
 const publications = [
   {
+    year: 2027,
+    title: 'Replication Factories under Deterministic External Global Control',
+    authors: 'A. Avila-Jimenez, A. Luchsinger, R. Schweller, E. Tomai, T. Wylie',
+    venue: 'ITCS 2027 · Accepted',
+    accepted: true,
+    url: 'https://itcs-conf.org/itcs27/itcs2027-accepted.html#:~:text=Replication%20Factories',
+    bibtex: `@inproceedings{avila2027replication,
+  title={Replication Factories under Deterministic External Global Control},
+  author={Avila-Jimenez, Alberto and Luchsinger, Austin and Schweller, Robert and Tomai, Evan and Wylie, Tim},
+  booktitle={18th Innovations in Theoretical Computer Science Conference (ITCS 2027)},
+  year={2027},
+  note={Accepted}
+}`
+  },
+  {
     year: 2026,
     title: 'Global Motion Control in Full Tilt with Burnout',
     authors: 'A. Avila-Jimenez, P. Santos, E. Tomai, T. Wylie',
@@ -163,6 +178,7 @@ const presentations = [
 
 
 const news = [
+  { date: '2026-11-06', text: 'Our paper “Replication Factories under Deterministic External Global Control” was accepted at ITCS 2027!' },
   { date: '2026-08-13', text: 'Presented our Burnout in Tilt paper at CCCG 2026! ' },
   { date: '2026-08-04', text: 'Presented our Barrier-k TBN poster at DNA32!' },
   { date: '2026-06-11', text: 'Our paper "Global Motion Control in Full Tilt with Burnout" was accepted at CCCG 2026!' },

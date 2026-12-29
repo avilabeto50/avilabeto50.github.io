@@ -28,17 +28,13 @@ No application build step is required.
 - `css/editorial.css`: editorial typography, responsive layouts, and shared chrome.
 - `css/styles.css`: underlying theme tokens and project prose components.
 - `js/projects-data.js`: independent project metadata.
-- `files/cv/Alberto_Avila_Jimenez_CV.md`: editable CV source.
-
-Rebuild the CV with `python tools/build_cv.py` (requires `reportlab`). The generated
-PDF is `files/PDFs/Alberto_Avila_Jimenez_CV.pdf`. Historical CV PDFs are preserved.
+- `files/PDFs/Avila-Master.pdf` is the current CV. Replace it directly with the author's exported PDF.
+- `tools/build_cv.py` and the Markdown in `files/cv/` belong to the older CV.
 
 ## Content review
 
-The CV uses the existing CV and website updates. The qualifying-exam month differs
-between those sources (April in the old CV; May 25 in the website), so the new CV
-says 2026 without choosing a month. No new employment, degrees, or awards were
-inferred. The UCNC event was in 2025; Springer published its proceedings in 2026.
+ITCS 2027 lists the replication factories paper as accepted. The news date follows the conference notification schedule.
+https://itcs-conf.org/itcs27/itcs2027-accepted.html
 
 Publisher records checked:
 - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2026.14

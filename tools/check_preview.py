@@ -13,7 +13,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
  context=browser.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'])
  page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto(base);page.wait_for_function('document.querySelectorAll("#pubList article").length===5')
+ page.goto(base);page.wait_for_function('document.querySelectorAll("#pubList article").length===6')
  page.emulate_media(reduced_motion='reduce')
  page.locator('.next').click()
  page.wait_for_function("document.querySelector('.photo-count').textContent.startsWith('02')")
@@ -51,8 +51,8 @@ with sync_playwright() as p:
  page.wait_for_function("Array.from(document.querySelectorAll('figure img')).every(i=>i.naturalWidth>0)")
  assert page.locator('#markdownBody .callout table tbody tr').count()==9
  assert page.locator('#markdownBody .callout ul li').count()==6
- assert 'valid_braanch_position()' in page.locator('#markdownBody .callout pre code').text_content()
- assert page.locator('#markdownBody .callout').count()==7
+ assert 'valid_braanch_position()' in page.locator('#markdownBody .callout pre code').last.text_content()
+ assert page.locator('#markdownBody .callout pre code').count()==3
  page.set_viewport_size({'width':320,'height':800})
  assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
  assert not errors,errors

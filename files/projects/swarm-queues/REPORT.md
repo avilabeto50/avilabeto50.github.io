@@ -10,17 +10,35 @@ Congestion at the central depot is a major limitation in swarm foraging due to t
 
 ### 1.1 Problem Definition
 
+Imagine two robots coming back from opposite directions. Both need to use the same drop-off spot, and only one can fit. How can they take turns if nobody is directing traffic?
+
 <div class="callout info">
-<p>The problem addressed in this project is the collision problem that bottlenecks Foraging robots trying to unload resources at the depot. This project proposes a decentralized approach based on dynamic branch formation, where robots form into branch queues in front of the depot. Robot branching has previously been implemented in foraging <a href="#ref-1">[1]</a>. However, in this approach when a robot encounters blocking robots and cannot access the depot directly, it selects one blocker and queues behind it, causing the blocker to enter a branch state. Robots then attach to the tail of any existing branch they find. The proposed approach will be implemented in ARGoS and compared against other queue tail-joining strategies using metrics such as resource throughput, collision time, and drop-off delay. Results aim to demonstrate the scalability and effectiveness of decentralized branching for congestion mitigation.</p>
+<p>The problem addressed in this project is the collision problem that bottlenecks Foraging robots trying to unload resources at the depot. This project proposes a decentralized approach based on dynamic branch formation, where robots form into branch queues in front of the depot. Robot branching has previously been implemented in foraging <a href="#ref-1">[1]</a>.</p>
+</div>
+
+Suppose a third robot arrives and finds its path blocked. It can use the robot in front of it as the start of a line. I call each of these lines a branch.
+
+<div class="callout info">
+<p>However, in this approach when a robot encounters blocking robots and cannot access the depot directly, it selects one blocker and queues behind it, causing the blocker to enter a branch state. Robots then attach to the tail of any existing branch they find.</p>
+</div>
+
+A shorter wait at the depot could come at the cost of a longer trip around it. I wanted to compare both the time robots spent waiting and how much they delivered. The results below explain which measurements were possible.
+
+<div class="callout info">
+<p>The proposed approach will be implemented in ARGoS and compared against other queue tail-joining strategies using metrics such as resource throughput, collision time, and drop-off delay. Results aim to demonstrate the scalability and effectiveness of decentralized branching for congestion mitigation.</p>
 </div>
 
 ## 2. Methods and Design
+
+I used a simulator so I could watch the lines form from above. The experiment file sets up the world the robots move through. The controller tells each robot what to do when it meets another robot.
 
 <div class="callout info">
 <p>This experiment was implemented using the ARGoS simulator and building off the code from <a href="#ref-2">[2]</a>. The code for this project can be found at <a href="https://github.com/avilabeto50/DDBQ/blob/main/experiments/DDBQ_TEST.xml">https://github.com/avilabeto50/DDBQ/blob/main/experiments/DDBQ_TEST.xml</a> for the experiment file and <a href="https://github.com/avilabeto50/DDBQ/blob/main/source/CPFA/CPFA_controller.cpp">https://github.com/avilabeto50/DDBQ/blob/main/source/CPFA/CPFA_controller.cpp</a> for the algorithm in the controller file</p>
 </div>
 
 ### 2.1 Arena Setup
+
+Picture two circles in the middle of a square room. The smaller circle is where a robot drops off its load. The larger one marks where the others stop to wait.
 
 <div class="callout info">
 <table>
@@ -49,6 +67,8 @@ The arena is a simple 8m by 8m environment with one depot at the origin with a r
 
 ### 2.2 Robot States
 
+A robot at the front of a line watches for a chance to enter the depot. A robot farther back watches the neighbor ahead of it. I use six states to keep track of which job each robot is doing.
+
 <div class="callout info">
 <p>Robots will behave differently depending on their states. The states are as follows:</p>
 <ul>
@@ -64,12 +84,16 @@ The arena is a simple 8m by 8m environment with one depot at the origin with a r
 
 ### 2.3 Local Communication and State Transitions
 
-<div class="callout info">
-<p>Our robots are equipped with cameras and sensors that allow for minimal communication. Each robot has a <em>sensing radius</em> that can detect where the <em>depot perimeter</em> is. A <em>communication radius</em> Allows the robot to exchange information with the robots around it. Each robot can share its <em>current state</em>, a <em>Branch ID</em> and their <em>position index</em> (if they are in a branch).</p>
-<p>All robots share this local information with robots in their communication radius and change state accordingly. The state transitions are as follows:</p>
-</div>
+From above, I can see the whole queue. A robot can only see part of it. To work out where it belongs, it needs to know which line its neighbors are in and who is ahead of whom.
 
 <div class="callout info">
+<p>Our robots are equipped with cameras and sensors that allow for minimal communication. Each robot has a <em>sensing radius</em> that can detect where the <em>depot perimeter</em> is. A <em>communication radius</em> Allows the robot to exchange information with the robots around it. Each robot can share its <em>current state</em>, a <em>Branch ID</em> and their <em>position index</em> (if they are in a branch).</p>
+</div>
+
+The first part of the pseudocode follows a robot on its way back. If it reaches the ring, it can lead a line. If another robot blocks its path, it can join a line instead.
+
+<div class="callout info">
+<p>All robots share this local information with robots in their communication radius and change state accordingly. The state transitions are as follows:</p>
 
 <pre><code>if state == Searching:
       explore_environment()
@@ -90,9 +114,14 @@ The arena is a simple 8m by 8m environment with one depot at the origin with a r
               if blocking_robot not in a branch:
                   blocking_robot.state = BranchHead
               join_branch_behind(blocking_robot)
-              state = BranchMember
+              state = BranchMember</code></pre>
+</div>
 
-  else if state == BranchHead:
+Once a line forms, the robots have two different decisions to make. The leader checks whether it can enter the depot. The next robot moves up when the leader leaves.
+
+<div class="callout info">
+
+<pre><code>  else if state == BranchHead:
       if has_free_path_to_depot():
           move_into_depot()
           state = AtDepot
@@ -101,9 +130,14 @@ The arena is a simple 8m by 8m environment with one depot at the origin with a r
       maintain_queue_spacing()
       if parent_robot_moved():
           // this robot becomes the new head of the branch
-          state = BranchHead
+          state = BranchHead</code></pre>
+</div>
 
-  else if state == AtDepot:
+Getting in is only half the trip. A robot leaving the depot needs a clear path, so a newcomer that would block the exit keeps circling until it finds somewhere else to wait.
+
+<div class="callout info">
+
+<pre><code>  else if state == AtDepot:
       unload_resource_for(T_unload)
       exit_depot_region()
       state = Searching
