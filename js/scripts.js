@@ -372,6 +372,7 @@ if (talkList) {
 
 // ===== News (sample) =====
 const news = [
+  { date: '2026-11-06', text: 'Our paper “Replication Factories under Deterministic External Global Control” was accepted at ITCS 2027!' },
   { date: '2026-08-13', text: 'Presented our Burnout in Tilt paper at CCCG 2026! ' },
   { date: '2026-08-4', text: 'Presented our Barrier-k TBN poster at DNA32!' },
   { date: '2026-06-11', text: 'Our paper "Global Motion Control in Full Tilt with Burnout" was accepted at CCCG 2026!' },
