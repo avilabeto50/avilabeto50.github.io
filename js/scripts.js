@@ -76,3 +76,56 @@ const spy = new IntersectionObserver(entries => {
   });
 }, {rootMargin:'-15% 0px -65% 0px',threshold:0});
 ['research','pubs','presentations','contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+// Native scroll snapping supports touch, trackpads and keyboard navigation.
+const gallery = $('.intro-figure');
+const track = $('.photo-track');
+const rotation = $('.rotate');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const total = track.children.length;
+let playing = !reducedMotion.matches;
+let timer;
+let hovering = false;
+const currentPhoto = () => Math.round(track.scrollLeft / track.clientWidth);
+
+function advance(delta) {
+  const index = (currentPhoto() + delta + total) % total;
+  track.scrollTo({ left: index * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+function scheduleRotation() {
+  clearInterval(timer);
+  rotation.textContent = playing ? 'Pause' : 'Play';
+  rotation.setAttribute('aria-label', rotation.textContent + ' slideshow');
+  $('.photo-count').setAttribute('aria-live', playing ? 'off' : 'polite');
+  if (playing && !hovering && !document.hidden) timer = setInterval(() => advance(1), 6000);
+}
+function pauseGallery() {
+  playing = false;
+  scheduleRotation();
+}
+track.addEventListener('scroll', () => {
+  const number = n => String(n).padStart(2, '0');
+  const label = number(currentPhoto() + 1) + ' / ' + number(total);
+  if ($('.photo-count').textContent !== label) $('.photo-count').textContent = label;
+}, { passive: true });
+gallery.addEventListener('mouseenter', () => { hovering = true; scheduleRotation(); });
+gallery.addEventListener('mouseleave', () => { hovering = false; scheduleRotation(); });
+track.addEventListener('pointerdown', pauseGallery);
+track.addEventListener('wheel', e => { if (e.deltaX) pauseGallery(); }, { passive: true });
+gallery.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) pauseGallery(); });
+gallery.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  pauseGallery();
+  advance(e.key === 'ArrowRight' ? 1 : -1);
+});
+$('.next').onclick = () => { pauseGallery(); advance(1); };
+$('.previous').onclick = () => { pauseGallery(); advance(-1); };
+rotation.onclick = () => {
+  playing = !playing;
+  if (playing) hovering = false;
+  scheduleRotation();
+};
+document.addEventListener('visibilitychange', scheduleRotation);
+reducedMotion.addEventListener('change', pauseGallery);
+scheduleRotation();

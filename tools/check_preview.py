@@ -5,13 +5,20 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
-server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Quiet)
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+base=f'http://127.0.0.1:{server.server_port}'
+Path('tmp/preview').mkdir(parents=True,exist_ok=True)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
  context=browser.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'])
  page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto('http://127.0.0.1:8765');page.wait_for_function('document.querySelectorAll("#pubList article").length===5')
+ page.goto(base);page.wait_for_function('document.querySelectorAll("#pubList article").length===5')
+ page.emulate_media(reduced_motion='reduce')
+ page.locator('.next').click()
+ page.wait_for_function("document.querySelector('.photo-count').textContent.startsWith('02')")
+ page.locator('.photo-track').press('ArrowLeft')
+ page.wait_for_function("document.querySelector('.photo-count').textContent.startsWith('01')")
  page.locator('#yearFilter').select_option('2026');assert page.locator('#pubList article').count()==2
  page.locator('#searchPubs').fill('no-such-paper');assert page.locator('#pubList article').count()==0
  page.locator('#searchPubs').fill('');page.locator('#yearFilter').select_option('all')
@@ -33,10 +40,17 @@ with sync_playwright() as p:
  page.keyboard.press('Escape');assert not page.locator('#navLinks').is_visible()
  for width in [320,390,768,1024,1440]:
   page.set_viewport_size({'width':width,'height':900});assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),width
- page.goto('http://127.0.0.1:8765/projects.html');page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
+ page.goto(base+'/projects.html');page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
  page.screenshot(path='tmp/preview/projects.png',full_page=True)
  page.locator('.project-card').first.click();page.wait_for_selector('#projectContent',state='visible');page.wait_for_timeout(1000)
  page.screenshot(path='tmp/preview/project-detail.png',full_page=True)
+ page.goto(base+'/projects.html')
+ page.locator('[data-tag="Swarm Robotics"]').click()
+ page.locator('.project-card').click()
+ page.wait_for_selector('#markdownBody figure img')
+ page.wait_for_function("Array.from(document.querySelectorAll('figure img')).every(i=>i.naturalWidth>0)")
+ page.set_viewport_size({'width':320,'height':800})
+ assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
  assert not errors,errors
  print('PASS: publication/year/search/empty states, clipboard, talk filters, case-sensitive local assets, mobile menu/Escape, 320-1440px widths, project listing/detail; no JavaScript errors.')
  browser.close()
