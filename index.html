@@ -1,41 +1,253 @@
-<!document html>
-<html lang="eng">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Alberto's Website </title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alberto Avila Jiménez — PhD Student @ UTRGV</title>
+  <meta name="description"
+    content="Academic homepage of Alberto Avila Jiménez — PhD student in Computer Science at UTRGV. Research: theoretical CS, molecular/chemical computation, self‑assembly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
-    <main>
-        <section class="card">
-            <h1>Hi, My name is beto</h1>
-            <p>Im a researcher at UTRGV.</p>
+  <div class="progress" id="progress"></div>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AJ</div>
+        <div>
+          <div class="brand__name">Alberto Avila Jiménez</div>
+          <div class="brand__role">PhD Student · Computer Science · UTRGV</div>
+        </div>
+      </div>
+      <div class="nav__spacer"></div>
+      <div class="nav__links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#pubs">Publications</a>
+        <a href="#presentations">Presentations</a>
+        <a href="#courses">Courses</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+        <a href="projects.html">Projects</a>
+      </div>
+    </nav>
+  </header>
 
-            <img src="https://tse1.mm.bing.net/th/id/OIP.VQHObJLv1SjF2ynwD2eu3wHaJy?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="My picture">
-        </section>
+  <!-- ABOUT / BIO -->
+  <section id="about" class="wrap">
+    <div class="hero">
+      <div class="card pad reveal">
+        <div class="eyebrow">About</div>
+        <h1 class="h1">Alberto Avila Jiménez</h1>
+        <p>I'm a PhD student in Computer Science at The University of Texas Rio Grande Valley. My
+          interests include chemical &amp; molecular computation, algorithmic self‑assembly, and complexity in
+          unconventional models. Lately, I've been focused on Thermodynamic Binding Networks, and uniform control of
+          robot swarms. I'm especially excited about
+          questions around simulation, and complexity in these frameworks.
 
+          I'm also increasingly interested in applying my
+          complexity background to quantitative
+          analysis and prediction markets. Check out some cool projects <a href="projects.html">here</a>.</p>
+        <div class="badgebar">
+          <span class="badge">Theoretical CS</span>
+          <span class="badge">CRNs &amp; Self‑Assembly</span>
+          <span class="badge">Complexity</span>
+          <span class="badge">Teaching</span>
+        </div>
+        <div class="cta-bar">
+          <a class="btn" href="#pubs">Publications</a>
+          <a class="btn secondary" href="#contact">Contact</a>
+          <a class="btn secondary" href="files/PDFs/Alberto_Avila_Jimenez_CV_2026_06.pdf" target="_blank"
+            rel="noopener">CV (PDF)</a>
+        </div>
 
-        <section class="card">
-            <h2>About me</h2>
-            <p>I enjoy thinking about theory problems in cs</p>
-        </section>
+        <hr style="border:0; border-top:1px solid var(--border); margin:20px 0 14px">
 
-        <section class="card">
-            <h2>Projects</h2>
-            <h3> My first portfolio Website</h3>
-            <p> i built my first page with html, css, and some javascript!</p>
-            <p> <a href="https://github.com/avilabeto50/personal-portfolio"> See the Github Repo. </a></p>
-        </section>
+        <h3 class="h2" style="font-size:16px; margin:0 0 6px">Outside the lab</h3>
+        <p style="margin-top:0">
+          Outside of research, I enjoy <strong>watching and playing soccer</strong>,
+          <strong>playing videogames</strong>, and spending time with my <strong>family</strong>.
+        </p>
+        <ul class="list" style="margin-top:8px">
+          <li><strong>Current favorite games:</strong> Fortnite, EAFC 26</li>
+          <li><strong>Weekend routine:</strong> gym + sunday league</li>
+        </ul>
+      </div>
+      <div class="card hero-photo reveal" aria-label="Photo carousel">
+        <div class="carousel" id="heroCarousel">
+          <button class="carousel__btn prev" aria-label="Previous photo" type="button">‹</button>
+          <div class="carousel__track" id="heroTrack">
+            <img src="files/images/me-presenting.jpg" alt="Alberto Avila — photo 1" />
+            <img src="files/images/me-on-pyramid.jpg" alt="Alberto Avila — photo 2" />
+            <img src="files/images/me-at-observatory.jpg" alt="Alberto Avila — photo 3" />
+            <img src="files/images/me-at-stadium.jpg" alt="Alberto Avila — photo 4" />
+            <img src="files/images/me-happy.jpg" alt="Alberto Avila — photo 5" />
+            <img src="files/images/me-at-stadium-2.jpg" alt="Alberto Avila — photo 6" />
+            <img src="files/images/me-under-pyramid.jpg" alt="Alberto Avila — photo 7" />
+          </div>
+          <button class="carousel__btn next" aria-label="Next photo" type="button">›</button>
+          <div class="carousel__dots" id="heroDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <section class="card">
-            <h2>Fun Fact</h2>
-            <button id="fact-button" type="button"> Show a fun Fact </button>
-            <p id="fun-fact" hidden> i do not main kirby </p>
-        </section>
+  <!-- RESEARCH / INTERESTS -->
+  <section id="research" class="wrap">
+    <div class="grid">
+      <div class="col-span-6">
+        <div class="card pad reveal">
+          <div class="eyebrow">Research Interests</div>
+          <div>
+            <span class="chip">CRNs</span>
+            <span class="chip">Self‑Assembly</span>
+            <span class="chip">Motion Planning</span>
+            <span class="chip">Robot Swarms</span>
+            <span class="chip">Full Tilt</span>
+            <span class="chip">Thermodynamic Binding Networks</span>
+            <span class="chip">DNA Computing</span>
+            <span class="chip">DNA Strand Displacement</span>
+            <span class="chip">Turing Machines</span>
+            <span class="chip">Complexity Theory</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-6">
+        <div class="card pad reveal">
+          <div class="eyebrow">Quick Links</div>
+          <ul class="list">
+            <li><a href="https://github.com/avilabeto50" target="_blank" rel="noopener">GitHub — avilabeto50</a></li>
+            <li><a href="mailto:avilabeto50@gmail.com">avilabeto50@gmail.com</a></li>
+            <li><a href="files/PDFs/Alberto_Avila_Jimenez_CV_2026_06.pdf" target="_blank" rel="noopener">Curriculum
+                Vitae (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    </main>
+  <!-- PUBLICATIONS -->
+  <section id="pubs" class="wrap">
+    <div class="card pad reveal">
+      <div class="eyebrow">Publications</div>
+      <div class="pub-controls">
+        <select id="yearFilter" class="mode-toggle" aria-label="Filter by year">
+          <option value="all">All years</option>
+        </select>
+        <input id="searchPubs" class="mode-toggle" placeholder="Search title / venue / authors…" />
+        <button class="mode-toggle" id="copyBib">Copy BibTeX of visible</button>
+      </div>
+      <div id="pubList"></div>
+      <div class="hint">Tip: filter by year or search keywords. Click "BibTeX" to expand citation.</div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- PRESENTATIONS -->
+  <section id="presentations" class="wrap">
+    <div class="card pad reveal">
+      <div class="eyebrow">Talks &amp; Posters</div>
+      <div class="pub-controls">
+        <select id="talkYearFilter" class="mode-toggle" aria-label="Filter talks by year">
+          <option value="all">All years</option>
+        </select>
+        <input id="searchTalks" class="mode-toggle" placeholder="Search title / event / location…" />
+      </div>
+      <div id="talkList"></div>
+    </div>
+  </section>
+
+  <!-- TEACHING / COURSES -->
+  <section id="courses" class="wrap">
+    <div class="grid">
+      <div class="col-span-6">
+        <div class="card pad reveal">
+          <div class="eyebrow">Relevant Courses</div>
+          <ul class="list">
+            <li><strong>Algorithms &amp; Data Structures</strong> — problem solving, reductions, NP/PSPACE.</li>
+            <li><strong>Automata &amp; Formal Languages</strong> — computation models &amp; limits.</li>
+            <li><strong>Unconventional Computing</strong> — exploring non-traditional models of computation.</li>
+            <li><strong>Swarm Robotics</strong> — studying collective behavior in robotic systems.</li>
+            <li><strong>Intro to Research</strong> — reading groups; paper sprints; LaTeX workflows.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-span-6">
+        <div class="card pad reveal">
+          <div class="eyebrow">Collaborators</div>
+          <div>
+            <span class="chip"><a href="https://academic.timwylie.com">Tim Wylie</a> (Advisor)</span>
+            <span class="chip"><a href="https://faculty.utrgv.edu/robert.schweller">Robert Schweller</a></span>
+            <span class="chip"><a href="https://faculty.utrgv.edu/austin.luchsinger">Austin Luchsinger</a></span>
+            <span class="chip">Evan Tomai</span>
+            <span class="chip">Pablo Santos</span>
+            <span class="chip">David Barreda</span>
+            <span class="chip">Sarah Evans</span>
+            <span class="chip">Aiden Massie</span>
+            <span class="chip">Bin Fu</span>
+            <span class="chip">Elise Grizzell</span>
+            <span class="chip">Rachel Anderson</span>
+            <span class="chip">Timothy Gomez</span>
+            <span class="chip">Adrian Salinas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS / UPDATES -->
+  <section id="news" class="wrap">
+    <div class="card pad reveal">
+      <div class="eyebrow">Updates</div>
+      <ul class="list" id="newsList"></ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap">
+    <div class="grid">
+      <div class="col-span-12">
+        <div class="card pad reveal">
+          <div class="eyebrow">Contact</div>
+          <p>Best way to reach me is email. I'm happy to talk about research, teaching, or collaboration.</p>
+          <div class="cta-bar">
+            <a class="btn" href="mailto:alberto.avilajimenez01@utrgv.edu">Email</a>
+            <a class="btn secondary" href="https://github.com/avilabeto50" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn secondary" href="files/PDFs/Alberto_Avila_Jimenez_CV_2026_06.pdf" target="_blank"
+              rel="noopener">CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="color-legend" aria-label="Section color key">
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:var(--pub)"></span> Publications &amp; Projects
+      </span>
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:var(--talk)"></span> Talks &amp; Posters
+      </span>
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:var(--res)"></span> Research &amp; News
+      </span>
+    </div>
+    © <span id="year"></span> Alberto Avila Jiménez.
+  </footer>
+
+  <a id="toTop" class="btn to-top" href="#about" aria-label="Back to top">↑ Top</a>
+
+  <!-- Floating theme toggle — bottom-left, discreet counterpart to back-to-top -->
+  <button class="theme-toggle" id="modeToggle" title="Toggle light/dark theme"
+    aria-label="Toggle light/dark theme">◑</button>
+
+  <script src="js/scripts.js" defer></script>
 </body>
+
 </html>

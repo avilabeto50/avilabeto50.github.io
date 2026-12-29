@@ -1,19 +1,34 @@
-# personal-portfolio
-My personal website
+# Personal Website
 
-index.html-
+This is a personal website project that showcases information about me, my education, work experience, and publications.
 
-styles.css-
+## Project Structure
 
-script.js-
+```
+personal-website
+├── css
+│   └── styles.css
+├── js
+│   └── scripts.js
+├── index.html
+└── README.md
+```
 
-Prompt Strcuture:
-1. Describe the change and its purpose
-2. Identify files to change and boundaries
-3. Ask for clarification
-4. Request a plan before implementing
+## Files Description
 
+- **index.html**: The main HTML document for the personal website. It includes sections for "About Me," "Education," "Work," and "Publications," structured with appropriate HTML elements.
 
-|Prompt|What AI did| Any corrections|
-|------|-----------|----------------|
-|I want to change the structure of my page. I want every header to have its own card section so that there is separation between each section. The files that you should modify are styles.css and Index.html. Keep content the same and do not touch script.js. Ask me any questions needed to understand the request, if any. Explain your proposed changes and which files they change before modifying anything.| Added <section> tagd in html and added .card class in styles.css| |
+- **css/styles.css**: Contains the styles for the personal website, defining the layout, colors, fonts, and other visual aspects.
+
+- **js/scripts.js**: Includes any JavaScript functionality for the personal website, handling interactivity, animations, or other dynamic features.
+
+## Setup Instructions
+
+1. Clone the repository or download the project files.
+2. Open the `index.html` file in a web browser to view the website.
+3. Modify the `css/styles.css` file to change the appearance of the website.
+4. Add any JavaScript functionality in the `js/scripts.js` file as needed.
+
+## License
+
+This project is open-source and available for anyone to use and modify.

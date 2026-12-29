@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects — Alberto Avila Jiménez</title>
+  <meta name="description"
+    content="Research projects by Alberto Avila Jiménez — PhD student in Computer Science at UTRGV. Covering self-assembly, CRNs, complexity, and robot swarms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AJ</div>
+        <div>
+          <div class="brand__name">Alberto Avila Jiménez</div>
+          <div class="brand__role muted">PhD Student · Computer Science · UTRGV</div>
+        </div>
+      </div>
+      <div class="nav__spacer"></div>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#pubs">Publications</a>
+        <a href="index.html#presentations">Presentations</a>
+        <a href="index.html#teaching">Teaching</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="wrap">
+    <div class="projects-hero reveal">
+      <div class="eyebrow">Portfolio</div>
+      <h1 class="h1" style="margin-bottom:10px">Projects</h1>
+      <p class="muted" style="max-width:600px;margin:0">
+        A collection of things I've built and worked on outside of research. Some are finished, some are ongoing. Click
+        any card to read the full write-up.
+      </p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section class="wrap" style="padding-top:0;padding-bottom:0">
+    <div class="project-filter-bar" id="filterBar">
+      <button class="filter-chip active" data-tag="all">All</button>
+      <!-- Tags injected by JS -->
+    </div>
+  </section>
+
+  <!-- PROJECT CARDS -->
+  <section class="wrap" style="padding-top:24px">
+    <div class="project-grid" id="projectGrid">
+      <!-- Cards injected by JS -->
+    </div>
+    <p class="muted" id="noResults" style="display:none;text-align:center;padding:40px 0">
+      No projects match that filter.
+    </p>
+  </section>
+
+  <footer>
+    <div class="color-legend" aria-label="Section color key">
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:var(--pub)"></span> Publications &amp; Projects
+      </span>
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:var(--talk)"></span> Talks &amp; Posters
+      </span>
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:var(--res)"></span> Research &amp; News
+      </span>
+    </div>
+    &copy; <span id="year"></span> Alberto Avila Jiménez.
+  </footer>
+
+  <a id="toTop" class="btn to-top" href="#" aria-label="Back to top">↑ Top</a>
+
+  <!-- Floating theme toggle — bottom-left, discreet counterpart to back-to-top -->
+  <button class="theme-toggle" id="modeToggle" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">◑</button>
+
+  <!-- Data + theme script (inline theme init avoids flash) -->
+  <script>
+    // ── Theme init (same logic as index.html) ──────────────────────────────
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+      root.setAttribute('data-theme', saved);
+      root.style.colorScheme = saved;
+    } else {
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      root.style.colorScheme = prefersLight ? 'light' : 'dark';
+    }
+  </script>
+  <script src="js/projects-data.js"></script>
+  <script>
+    // ── Theme toggle ───────────────────────────────────────────────────────
+    document.getElementById('modeToggle').addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      root.style.colorScheme = next;
+      localStorage.setItem('theme', next);
+    });
+
+    // ── Utilities ──────────────────────────────────────────────────────────
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    }, { passive: true });
+
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      toTop.classList.toggle('show', window.scrollY > 400);
+    }, { passive: true });
+
+    // ── Reveal on scroll ──────────────────────────────────────────────────
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ── Build tag filter bar ──────────────────────────────────────────────
+    const allTags = [...new Set(window.PROJECTS.flatMap(p => p.tags))].sort();
+    const filterBar = document.getElementById('filterBar');
+    allTags.forEach(tag => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-chip';
+      btn.dataset.tag = tag;
+      btn.textContent = tag;
+      filterBar.appendChild(btn);
+    });
+
+    let activeTag = 'all';
+    filterBar.addEventListener('click', e => {
+      const btn = e.target.closest('.filter-chip');
+      if (!btn) return;
+      activeTag = btn.dataset.tag;
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+      renderCards();
+    });
+
+    // ── Render project cards ──────────────────────────────────────────────
+    const grid = document.getElementById('projectGrid');
+    const noResults = document.getElementById('noResults');
+
+    function renderCards() {
+      const filtered = activeTag === 'all'
+        ? window.PROJECTS
+        : window.PROJECTS.filter(p => p.tags.includes(activeTag));
+
+      grid.innerHTML = '';
+      noResults.style.display = filtered.length === 0 ? 'block' : 'none';
+
+      filtered.forEach((p, idx) => {
+        const card = document.createElement('a');
+        card.className = 'project-card reveal';
+        card.href = `projects/project.html?project=${encodeURIComponent(p.slug)}`;
+        card.setAttribute('aria-label', `Open project: ${p.title}`);
+        card.style.animationDelay = `${idx * 60}ms`;
+
+        card.innerHTML = `
+          <div class="project-card__header">
+            <div class="project-card__tags">
+              ${p.tags.map(t => `<span class="chip project-chip">${t}</span>`).join('')}
+            </div>
+            ${p.year ? `<span class="project-card__year">${p.year}</span>` : ''}
+          </div>
+          <h2 class="project-card__title">${p.title}</h2>
+          <p class="project-card__desc muted">${p.description}</p>
+          <div class="project-card__footer">
+            <span class="btn project-card__cta">Read more <span aria-hidden="true">→</span></span>
+          </div>
+        `;
+        grid.appendChild(card);
+        // Observe newly added card
+        io.observe(card);
+      });
+    }
+
+    renderCards();
+  </script>
+</body>
+
+</html>

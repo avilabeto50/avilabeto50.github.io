@@ -1,0 +1,27 @@
+Tier,Competition,Weight
+1 — World Cup Final Tournament,FIFA World Cup,1.00
+,Confederations Cup,0.90
+2 — Continental Championships,UEFA Euro,0.85
+,Copa América,0.85
+,African Cup of Nations,0.85
+,AFC Asian Cup,0.85
+,Gold Cup,0.85
+,Arab Cup,0.75
+,Gulf Cup,0.75
+,EAFF Championship,0.75
+,WAFF Championship,0.75
+,COSAFA Cup,0.70
+,CAFA Nations Cup,0.70
+3 — Nations Leagues,UEFA Nations League,0.80
+,CONCACAF Nations League,0.80
+4 — WC & Continental Qualification,FIFA World Cup qualification,0.75
+,UEFA Euro qualification,0.65
+,AFCON qualification,0.65
+5 — FIFA-Sanctioned / Bilateral,FIFA Series,0.60
+,Superclásico de las Américas,0.65
+6 — Invitational / Regional Cups,Kirin Challenge Cup,0.50
+,Kirin Cup,0.50
+,Al Ain International Cup,0.50
+,Canadian Shield,0.50
+,Soccer Ashes,0.50
+7 — Friendlies,Friendly,0.50
