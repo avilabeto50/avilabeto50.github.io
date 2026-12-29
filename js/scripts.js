@@ -74,7 +74,7 @@ const publications = [
     title: 'Global Motion Control in Full Tilt with Burnout',
     authors: 'A. Avila-Jimenez, P. Santos, E. Tomai, T. Wylie',
     venue: 'CCCG 2026',
-    url: 'files/PDFs/Tilt_Burnout.pdf',
+    url: 'files/PDFs/Tilt_burnout.pdf',
     bibtex: `@inproceedings{,
     title={Global Motion Contro in Full Tilt with Burnout},
     author={Avila-Jimenez, Alberto and Santos, Pablo and Tomai, Evan and Wylie, Tim},
