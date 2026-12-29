@@ -6,43 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projects — Alberto Avila Jiménez</title>
   <meta name="description"
-    content="Research projects by Alberto Avila Jiménez — PhD student in Computer Science at UTRGV. Covering self-assembly, CRNs, complexity, and robot swarms." />
+    content="Independent coding projects and experiments by Alberto Avila Jiménez." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
+  <link rel="stylesheet" href="css/styles.css" /><link rel="stylesheet" href="css/editorial.css" />
+<script src="js/theme.js"></script><script src="js/navigation.js" defer></script></head>
 
-<body>
+<body class="academic project-page">
   <div class="progress" id="progress"></div>
 
-  <header class="site-header">
-    <nav class="nav">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">AJ</div>
-        <div>
-          <div class="brand__name">Alberto Avila Jiménez</div>
-          <div class="brand__role muted">PhD Student · Computer Science · UTRGV</div>
-        </div>
-      </div>
-      <div class="nav__spacer"></div>
-      <div class="nav__links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="index.html#research">Research</a>
-        <a href="index.html#pubs">Publications</a>
-        <a href="index.html#presentations">Presentations</a>
-        <a href="index.html#teaching">Teaching</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+  <header class="site-header"><nav class="nav" aria-label="Main navigation">
+<a class="wordmark" href="index.html">Alberto Avila Jiménez<span>COMPUTER SCIENCE · UTRGV</span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navLinks">Menu +</button>
+<div class="nav__links" id="navLinks"><a href="index.html#research">Research</a><a href="index.html#pubs">Publications</a><a href="index.html#presentations">Talks</a><a href="index.html#contact">Contact</a><a class="nav-projects" href="projects.html" class="active" aria-current="page">Projects ↗</a><button id="modeToggle" class="theme-control" aria-label="Switch color theme">◐</button></div>
+</nav></header>
 
   <!-- PAGE HERO -->
   <section class="wrap">
     <div class="projects-hero reveal">
-      <div class="eyebrow">Portfolio</div>
+      <div class="eyebrow">Outside the research</div>
       <h1 class="h1" style="margin-bottom:10px">Projects</h1>
       <p class="muted" style="max-width:600px;margin:0">
         A collection of things I've built and worked on outside of research. Some are finished, some are ongoing. Click
@@ -69,51 +54,17 @@
     </p>
   </section>
 
-  <footer>
-    <div class="color-legend" aria-label="Section color key">
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:var(--pub)"></span> Publications &amp; Projects
-      </span>
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:var(--talk)"></span> Talks &amp; Posters
-      </span>
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:var(--res)"></span> Research &amp; News
-      </span>
-    </div>
-    &copy; <span id="year"></span> Alberto Avila Jiménez.
-  </footer>
+  <footer class="editorial-wrap editorial-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="files/PDFs/Alberto_Avila_Jimenez_CV.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗</a><a href="#">Back to top ↑</a></div></footer>
 
   <a id="toTop" class="btn to-top" href="#" aria-label="Back to top">↑ Top</a>
 
   <!-- Floating theme toggle — bottom-left, discreet counterpart to back-to-top -->
-  <button class="theme-toggle" id="modeToggle" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">◑</button>
+  
 
   <!-- Data + theme script (inline theme init avoids flash) -->
-  <script>
-    // ── Theme init (same logic as index.html) ──────────────────────────────
-    const root = document.documentElement;
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') {
-      root.setAttribute('data-theme', saved);
-      root.style.colorScheme = saved;
-    } else {
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      root.style.colorScheme = prefersLight ? 'light' : 'dark';
-    }
-  </script>
+  
   <script src="js/projects-data.js"></script>
   <script>
-    // ── Theme toggle ───────────────────────────────────────────────────────
-    document.getElementById('modeToggle').addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') ||
-        (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      const next = current === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      root.style.colorScheme = next;
-      localStorage.setItem('theme', next);
-    });
-
     // ── Utilities ──────────────────────────────────────────────────────────
     document.getElementById('year').textContent = new Date().getFullYear();
 

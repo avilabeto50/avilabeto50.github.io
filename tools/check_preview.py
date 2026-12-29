@@ -1,0 +1,44 @@
+import sys,threading,http.server,json
+sys.path.insert(0,'.tools/python')
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from urllib.parse import urlsplit,unquote
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
+ context=browser.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'])
+ page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.goto('http://127.0.0.1:8765');page.wait_for_function('document.querySelectorAll("#pubList article").length===5')
+ page.locator('#yearFilter').select_option('2026');assert page.locator('#pubList article').count()==2
+ page.locator('#searchPubs').fill('no-such-paper');assert page.locator('#pubList article').count()==0
+ page.locator('#searchPubs').fill('');page.locator('#yearFilter').select_option('all')
+ page.locator('#copyBib').click();page.wait_for_function("document.querySelector('#copyBib').textContent.includes('copied')")
+ assert '@' in page.evaluate('navigator.clipboard.readText()')
+ page.locator('#searchTalks').fill('DNA');assert page.locator('#talkList article').count()==1
+ page.locator('#searchTalks').fill('')
+ links=page.locator('a[href],img[src],script[src],link[href]').evaluate_all('(els)=>els.map(e=>e.href||e.src)')
+ broken=[]
+ for url in links:
+  parsed=urlsplit(url)
+  if parsed.hostname=='127.0.0.1':
+   target=Path(unquote(parsed.path).lstrip('/') or 'index.html')
+   if not target.exists():broken.append(str(target))
+   elif target.name not in [x.name for x in target.parent.iterdir()]:broken.append('CASE: '+str(target))
+ assert not broken,broken
+ page.locator('#modeToggle').click();page.screenshot(path='tmp/preview/dark.png',full_page=True)
+ page.set_viewport_size({'width':390,'height':844});page.locator('.menu-toggle').click();assert page.locator('#navLinks').is_visible()
+ page.keyboard.press('Escape');assert not page.locator('#navLinks').is_visible()
+ for width in [320,390,768,1024,1440]:
+  page.set_viewport_size({'width':width,'height':900});assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),width
+ page.goto('http://127.0.0.1:8765/projects.html');page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
+ page.screenshot(path='tmp/preview/projects.png',full_page=True)
+ page.locator('.project-card').first.click();page.wait_for_selector('#projectContent',state='visible');page.wait_for_timeout(1000)
+ page.screenshot(path='tmp/preview/project-detail.png',full_page=True)
+ assert not errors,errors
+ print('PASS: publication/year/search/empty states, clipboard, talk filters, case-sensitive local assets, mobile menu/Escape, 320-1440px widths, project listing/detail; no JavaScript errors.')
+ browser.close()
+server.shutdown()
+
