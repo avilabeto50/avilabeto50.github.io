@@ -22,8 +22,8 @@ window.PROJECTS = [
   },
   {
     slug: 'swarm-queues',
-    title: 'How Do You Get 16 Robots to Wait in Line?',
-    description: 'I built a decentralized queue in ARGoS. Sixteen robots took turns at one depot, but the first orderly queue left no way out.',
+    title: 'Descentralized Dynamic Branch Queues for Traffic Manegement in Swarm Foraging',
+    description: 'Swarm Robotics aims to study multiple simple robots coordinating to accomplish complex tasks via simple instructions.',
     tags: ['Swarm Robotics', 'ARGoS', 'C++'],
     mdPath: 'files/projects/swarm-queues/REPORT.md',
     year: 2025,

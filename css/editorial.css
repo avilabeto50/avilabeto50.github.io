@@ -169,6 +169,11 @@ section { scroll-margin-top:7rem; }
 .prose figure img { display:block; width:100%; height:auto; }
 .prose figcaption { margin-top:.65rem; color:var(--muted); font:.85rem/1.5 var(--sans); }
 .prose :is(h2,h3) { scroll-margin-top:7rem; }
+.prose .callout a { overflow-wrap:anywhere; }
+.prose .callout table { margin:0; }
+.prose .callout caption { text-align:left; padding-bottom:.75rem; }
+.prose .callout pre { margin:0; overflow-x:auto; }
+.prose li[id^="ref-"] { scroll-margin-top:7rem; }
 @media(max-width:1000px) {
   #main > section:not(.intro) { width:calc(100% - 4rem); }
 }

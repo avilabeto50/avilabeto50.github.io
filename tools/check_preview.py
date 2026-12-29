@@ -49,6 +49,10 @@ with sync_playwright() as p:
  page.locator('.project-card').click()
  page.wait_for_selector('#markdownBody figure img')
  page.wait_for_function("Array.from(document.querySelectorAll('figure img')).every(i=>i.naturalWidth>0)")
+ assert page.locator('#markdownBody .callout table tbody tr').count()==9
+ assert page.locator('#markdownBody .callout ul li').count()==6
+ assert 'valid_braanch_position()' in page.locator('#markdownBody .callout pre code').text_content()
+ assert page.locator('#markdownBody .callout').count()==7
  page.set_viewport_size({'width':320,'height':800})
  assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
  assert not errors,errors
