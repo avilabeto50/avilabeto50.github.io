@@ -5,14 +5,16 @@ The current local website has been preserved on main with that repository's hist
 
 ## GitHub Pages
 
-For the primary URL https://avilabeto50.github.io/, rename the existing repository
-to `avilabeto50.github.io` in GitHub Settings, then update the local origin URL.
-Alternatively, create that repository and push main there, retaining the original
-repository as an archive. Do not publish the redesign branch yet.
+The primary homepage is https://avilabeto50.github.io/.
+The canonical repository is https://github.com/avilabeto50/avilabeto50.github.io.
+The original personal-portfolio repository is retained and updated with the current
+site. The local `origin` remote points to the canonical homepage repository;
+`archive` points to the original repository.
 
-In Settings > Pages, select GitHub Actions. The included workflow publishes only
-main, even when manually triggered. It assembles only website files, excluding
-local tooling, design instructions, and deployment documentation.
+GitHub Pages uses GitHub Actions. The included workflow publishes only main in the
+canonical repository, even when manually triggered. The redesign remains on the
+local `redesign/research-editorial` branch and has not been deployed.
+The deployment assembles only public website files.
 
 Wait for the Pages workflow to succeed and test the homepage, Projects, PDFs and
 slides at the final URL before uploading the university redirect.
