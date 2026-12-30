@@ -19,11 +19,23 @@ with sync_playwright() as p:
  page.wait_for_function("document.querySelector('.photo-count').textContent.startsWith('02')")
  page.locator('.photo-track').press('ArrowLeft')
  page.wait_for_function("document.querySelector('.photo-count').textContent.startsWith('01')")
+ assert page.locator('.intro-advisor a').first.get_attribute('href')=='https://asarg.hackresearch.com/main/'
+ page.locator('#fc-nav a').first.focus()
+ page.keyboard.press('ArrowRight')
+ page.keyboard.press('Enter')
+ page.wait_for_selector('#research')
+ page.locator('.skip-link').focus()
+ page.keyboard.press('Enter')
+ assert page.locator('#research').is_visible()
+ page.keyboard.press('Escape')
+ page.locator('.launch').click()
+ page.wait_for_selector('#pubList article')
  page.locator('#yearFilter').select_option('2026');assert page.locator('#pubList article').count()==2
  page.locator('#searchPubs').fill('no-such-paper');assert page.locator('#pubList article').count()==0
  page.locator('#searchPubs').fill('');page.locator('#yearFilter').select_option('all')
  page.locator('#copyBib').click();page.wait_for_function("document.querySelector('#copyBib').textContent.includes('copied')")
  assert '@' in page.evaluate('navigator.clipboard.readText()')
+ page.locator('#fc-nav a[href="#presentations"]').click()
  page.locator('#searchTalks').fill('DNA');assert page.locator('#talkList article').count()==1
  page.locator('#searchTalks').fill('')
  links=page.locator('a[href],img[src],script[src],link[href]').evaluate_all('(els)=>els.map(e=>e.href||e.src)')
@@ -35,12 +47,18 @@ with sync_playwright() as p:
    if not target.exists():broken.append(str(target))
    elif target.name not in [x.name for x in target.parent.iterdir()]:broken.append('CASE: '+str(target))
  assert not broken,broken
- page.locator('#modeToggle').click();page.screenshot(path='tmp/preview/dark.png',full_page=True)
- page.set_viewport_size({'width':390,'height':844});page.locator('.menu-toggle').click();assert page.locator('#navLinks').is_visible()
- page.keyboard.press('Escape');assert not page.locator('#navLinks').is_visible()
- for width in [320,390,768,1024,1440]:
-  page.set_viewport_size({'width':width,'height':900});assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),width
- page.goto(base+'/projects.html');page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
+ page.keyboard.press('Tab')
+ page.keyboard.press('Escape')
+ page.wait_for_selector('#about')
+ for width in [320,390,600,768,1024,1440]:
+  page.set_viewport_size({'width':width,'height':900})
+  for link in page.locator('#fc-nav a').all()[:-1]:
+   tab=link.get_attribute('href')
+   link.click()
+   page.wait_for_selector(tab)
+   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,tab)
+   assert link.get_attribute('aria-current')=='page'
+ page.locator('#fc-nav a').last.click();page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
  page.screenshot(path='tmp/preview/projects.png',full_page=True)
  page.locator('.project-card').first.click();page.wait_for_selector('#projectContent',state='visible');page.wait_for_timeout(1000)
  page.screenshot(path='tmp/preview/project-detail.png',full_page=True)
@@ -56,7 +74,6 @@ with sync_playwright() as p:
  page.set_viewport_size({'width':320,'height':800})
  assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
  assert not errors,errors
- print('PASS: publication/year/search/empty states, clipboard, talk filters, case-sensitive local assets, mobile menu/Escape, 320-1440px widths, project listing/detail; no JavaScript errors.')
+ print('PASS: publication/year/search/empty states, clipboard, talk filters, case-sensitive local assets, menu navigation/Escape, 320-1440px widths, project listing/detail; no JavaScript errors.')
  browser.close()
 server.shutdown()
-

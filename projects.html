@@ -7,93 +7,93 @@
   <title>Projects — Alberto Avila Jiménez</title>
   <meta name="description"
     content="Independent coding projects and experiments by Alberto Avila Jiménez." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=JetBrains+Mono:wght@400;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" /><link rel="stylesheet" href="css/editorial.css?v=compact" />
-<script src="js/theme.js"></script><script src="js/navigation.js" defer></script></head>
+  <link rel="icon" href="files/images/logo.png">
+  <link rel="stylesheet" href="css/fc.css">
+  <link rel="stylesheet" href="css/fc-projects.css">
+  <script src="js/navigation.js" defer></script>
+</head>
 
-<body class="academic project-page">
-  <div class="progress" id="progress"></div>
+<body class="project-page">
+  <header class="fc-header"></header>
 
-  <header class="site-header"><nav class="nav" aria-label="Main navigation">
-<a class="wordmark" href="index.html">Alberto Avila Jiménez<span>COMPUTER SCIENCE · UTRGV</span></a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="navLinks">Menu +</button>
-<div class="nav__links" id="navLinks"><a href="index.html#research">Research</a><a href="index.html#pubs">Publications</a><a href="index.html#presentations">Talks</a><a href="index.html#contact">Contact</a><a class="nav-projects active" href="projects.html" aria-current="page">Projects ↗</a><button id="modeToggle" class="theme-control" aria-label="Switch color theme">◐</button></div>
-</nav></header>
-
-  <!-- PAGE HERO -->
-  <section class="wrap">
-    <div class="projects-hero reveal">
-      <div class="eyebrow">Independent work</div>
-      <h1 class="h1" style="margin-bottom:10px">Projects</h1>
-      <p class="muted" style="max-width:600px;margin:0">
-        A collection of things I've built and worked on outside of research. Some are finished, some are ongoing. Click
-        any card to read the full write-up.
-      </p>
+  <main class="project-library">
+    <h1>Projects</h1>
+    <div class="project-filter-bar" id="filterBar" role="group" aria-label="Filter projects by topic">
+      <button class="filter-chip active" data-tag="all" aria-pressed="true">All</button>
     </div>
-  </section>
+    <div class="project-grid" id="projectGrid" aria-live="polite"></div>
+    <p id="noResults" hidden>No projects match that filter.</p>
+    <noscript>Enable JavaScript to browse projects.</noscript>
+  </main>
 
-  <!-- FILTER BAR -->
-  <section class="wrap" style="padding-top:0;padding-bottom:0">
-    <div class="project-filter-bar" id="filterBar">
-      <button class="filter-chip active" data-tag="all">All</button>
-      <!-- Tags injected by JS -->
-    </div>
-  </section>
+  <footer class="project-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="files/PDFs/Avila-Master.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗</a><a href="#">Back to top ↑</a></div></footer>
 
-  <!-- PROJECT CARDS -->
-  <section class="wrap" style="padding-top:24px">
-    <div class="project-grid" id="projectGrid">
-      <!-- Cards injected by JS -->
-    </div>
-    <p class="muted" id="noResults" style="display:none;text-align:center;padding:40px 0">
-      No projects match that filter.
-    </p>
-  </section>
 
-  <footer class="editorial-wrap editorial-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="files/PDFs/Avila-Master.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗</a><a href="#">Back to top ↑</a></div></footer>
-
-  <a id="toTop" class="btn to-top" href="#" aria-label="Back to top">↑ Top</a>
-
-  <!-- Floating theme toggle — bottom-left, discreet counterpart to back-to-top -->
-  
-
-  <!-- Data + theme script (inline theme init avoids flash) -->
-  
+  <!-- Each project illustration uses its slug as the symbol ID. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="metal">
+        <stop stop-color="#17264a"/><stop offset=".28" stop-color="#a0bcfc"/>
+        <stop offset=".7" stop-color="#3f4f95"/><stop offset="1" stop-color="#111c3c"/>
+      </linearGradient>
+      <linearGradient id="glass" x2="0" y2="1">
+        <stop stop-color="#6beed5" stop-opacity=".22"/><stop offset="1" stop-color="#1e5663" stop-opacity=".2"/>
+      </linearGradient>
+      <g id="player">
+        <ellipse rx="11" ry="5" fill="#07182c" stroke="currentColor"/>
+        <path d="M0 -5V-14" stroke="currentColor"/>
+        <circle cy="-15" r="6" fill="currentColor"/>
+        <circle cy="-15" r="9" fill="none" stroke="currentColor" opacity=".5"/>
+      </g>
+      <g id="robot" stroke-width="1.2">
+        <ellipse rx="22" ry="11" fill="#0a0b23" stroke="#8986fb"/>
+        <path d="M-18 0v-14h36V0a18 9 0 1 1-36 0" fill="url(#metal)"/>
+        <ellipse rx="18" ry="9" cy="-14" fill="#243367" stroke="#d2ebff"/>
+        <ellipse rx="12" ry="6" cy="-14" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cy="-14" r="2" fill="#fff"/>
+        <path d="M-15 0l6 2M9 2l6-2" stroke="currentColor" stroke-width="3"/>
+      </g>
+      <g id="world-cup-predictor" color="#85ffe3">
+        <path d="M99 39H401L458 155H42Z" fill="#091d2d" stroke="#5792a4"/>
+        <g stroke="#83f6ea" fill="none" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M99 32H401L458 148H42Z" fill="url(#glass)"/>
+          <path d="M250 32V148M85 61H145L125 111H60M415 61H355L375 111H440M94 75H109L100 96H83M406 75H391L400 96H417"/>
+          <ellipse cx="250" cy="86" rx="38" ry="19"/>
+          <path d="M186 121L235 57L302 109Q343 26 404 84" stroke-dasharray="6 4"/>
+        </g>
+        <use href="#player" x="120" y="92"/><use href="#player" x="186" y="121"/>
+        <use href="#player" x="235" y="57"/><use href="#player" x="302" y="109"/>
+        <g color="#ffda81">
+          <use href="#player" x="375" y="89"/><use href="#player" x="272" y="133"/>
+          <use href="#player" x="172" y="65"/><use href="#player" x="315" y="50"/>
+        </g>
+      </g>
+      <g id="swarm-queues" color="#b1aaff">
+        <g fill="none" stroke="#9997ff">
+          <ellipse cx="250" cy="100" rx="206" ry="63" opacity=".28"/>
+          <ellipse cx="250" cy="100" rx="132" ry="39" opacity=".38"/>
+          <path d="M66 129L165 76L250 101L335 76L434 129M165 76L118 43M335 76L382 43M250 101V146" stroke-dasharray="5 4" stroke-width="2"/>
+        </g>
+        <use href="#robot" x="118" y="43"/><use href="#robot" x="382" y="43"/>
+        <use href="#robot" x="165" y="76"/><use href="#robot" x="335" y="76"/>
+        <use href="#robot" x="66" y="129"/><use href="#robot" x="434" y="129"/>
+        <use href="#robot" x="250" y="146"/>
+        <use href="#robot" transform="translate(250 101) scale(1.6)" color="#86ffe1"/>
+      </g>
+    </defs>
+  </svg>
   <script src="js/projects-data.js?v=original-tex"></script>
   <script>
     // ── Utilities ──────────────────────────────────────────────────────────
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const progress = document.getElementById('progress');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement;
-      progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-    }, { passive: true });
-
-    const toTop = document.getElementById('toTop');
-    window.addEventListener('scroll', () => {
-      toTop.classList.toggle('show', window.scrollY > 400);
-    }, { passive: true });
-
-    // ── Reveal on scroll ──────────────────────────────────────────────────
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
-      }
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // ── Build tag filter bar ──────────────────────────────────────────────
     const allTags = [...new Set(window.PROJECTS.flatMap(p => p.tags))].sort();
     const filterBar = document.getElementById('filterBar');
     allTags.forEach(tag => {
       const btn = document.createElement('button');
       btn.className = 'filter-chip';
       btn.dataset.tag = tag;
+      btn.setAttribute('aria-pressed', 'false');
       btn.textContent = tag;
       filterBar.appendChild(btn);
     });
@@ -103,7 +103,10 @@
       const btn = e.target.closest('.filter-chip');
       if (!btn) return;
       activeTag = btn.dataset.tag;
-      document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.filter-chip').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       renderCards();
     });
 
@@ -117,31 +120,27 @@
         : window.PROJECTS.filter(p => p.tags.includes(activeTag));
 
       grid.innerHTML = '';
-      noResults.style.display = filtered.length === 0 ? 'block' : 'none';
+      noResults.hidden = filtered.length > 0;
 
       filtered.forEach((p, idx) => {
         const card = document.createElement('a');
-        card.className = 'project-card reveal';
+        card.className = 'project-card';
+        card.dataset.project = p.slug;
         card.href = `projects/project.html?project=${encodeURIComponent(p.slug)}`;
         card.setAttribute('aria-label', `Open project: ${p.title}`);
         card.style.animationDelay = `${idx * 60}ms`;
 
         card.innerHTML = `
-          <div class="project-card__header">
-            <div class="project-card__tags">
-              ${p.tags.map(t => `<span class="chip project-chip">${t}</span>`).join('')}
-            </div>
-            ${p.year ? `<span class="project-card__year">${p.year}</span>` : ''}
-          </div>
-          <h2 class="project-card__title">${p.title}</h2>
-          <p class="project-card__desc muted">${p.description}</p>
-          <div class="project-card__footer">
-            <span class="btn project-card__cta">Read more <span aria-hidden="true">→</span></span>
-          </div>
+          <span class="project-card__year">${p.year || ''}</span>
+          <span class="project-card__category">${p.tags[0]}</span>
+          <h2>${p.title}</h2>
+          <p>${p.description}</p>
+          ${document.getElementById(p.slug) ? `<svg class="diagram" aria-hidden="true" viewBox="0 0 500 170">
+            <use href="#${p.slug}"></use>
+          </svg>` : ''}
+          <span class="project-cta">Read report <span aria-hidden="true">→</span></span>
         `;
         grid.appendChild(card);
-        // Observe newly added card
-        io.observe(card);
       });
     }
 

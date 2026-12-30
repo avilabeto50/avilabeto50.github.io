@@ -7,27 +7,20 @@
   <!-- Title/description updated by JS after slug is resolved -->
   <title>Project — Alberto Avila Jiménez</title>
   <meta name="description" content="Independent coding project — Alberto Avila Jiménez" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap"
-    rel="stylesheet">
-  <!-- One level up from /projects/ -->
-  <link rel="stylesheet" href="../css/styles.css" /><link rel="stylesheet" href="../css/editorial.css?v=compact" />
-  <!-- KaTeX for LaTeX math rendering -->
+  <link rel="icon" href="../files/images/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/editorial.css?v=compact">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script src="../js/theme.js"></script><script src="../js/navigation.js" defer></script></head>
+  <link rel="stylesheet" href="../css/fc.css">
+  <link rel="stylesheet" href="../css/fc-projects.css">
+  <script src="../js/navigation.js" defer></script>
+</head>
 
-<body class="academic project-page">
+<body class="project-page">
+  <header class="fc-header"></header>
+
   <div class="progress" id="progress"></div>
-
-  <header class="site-header"><nav class="nav" aria-label="Main navigation">
-<a class="wordmark" href="../index.html">Alberto Avila Jiménez<span>COMPUTER SCIENCE · UTRGV</span></a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="navLinks">Menu +</button>
-<div class="nav__links" id="navLinks"><a href="../index.html#research">Research</a><a href="../index.html#pubs">Publications</a><a href="../index.html#presentations">Talks</a><a href="../index.html#contact">Contact</a><a class="nav-projects active" href="../projects.html" aria-current="page">Projects ↗</a><button id="modeToggle" class="theme-control" aria-label="Switch color theme">◐</button></div>
-</nav></header>
-
-  <!-- BREADCRUMB -->
+  <main class="project-reader">
   <section class="wrap" style="padding-bottom:0">
     <a href="../projects.html" class="breadcrumb-link">
       <span aria-hidden="true">←</span> Back to Projects
@@ -81,15 +74,10 @@
     </div>
   </section>
 
-  <footer class="editorial-wrap editorial-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="../files/PDFs/Avila-Master.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗</a><a href="#">Back to top ↑</a></div></footer>
+  </main>
+  <footer class="project-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="../files/PDFs/Avila-Master.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗</a><a href="#">Back to top ↑</a></div></footer>
 
   <a id="toTop" class="btn to-top" href="#" aria-label="Back to top">↑ Top</a>
-
-  <!-- Floating theme toggle — bottom-left, discreet counterpart to back-to-top -->
-  
-
-  <!-- Inline theme init to avoid flash -->
-  
 
   <!-- marked.js — client-side markdown renderer (no build step) -->
   <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
@@ -143,7 +131,7 @@
         // Update page title + meta
         document.title = `${project.title} — Alberto Avila Jiménez`;
         document.querySelector('meta[name="description"]').content =
-          `${project.description} — Research project by Alberto Avila Jiménez.`;
+          `${project.description} — Independent project by Alberto Avila Jiménez.`;
 
         // Fill meta card
         document.getElementById('metaTitle').textContent = project.title;
@@ -154,7 +142,7 @@
         const tagsEl = document.getElementById('metaTags');
         project.tags.forEach(t => {
           const span = document.createElement('span');
-          span.className = 'chip project-chip';
+          span.className = 'project-label';
           span.textContent = t;
           tagsEl.appendChild(span);
         });

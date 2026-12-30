@@ -1,16 +1,54 @@
 (() => {
-  const menu = document.querySelector('.menu-toggle');
-  const links = document.getElementById('navLinks');
-  function closeMenu() { menu.setAttribute('aria-expanded','false'); links.classList.remove('is-open'); menu.textContent='Menu +'; }
-  menu.addEventListener('click', () => {
-    const open=menu.getAttribute('aria-expanded')!=='true';
-    menu.setAttribute('aria-expanded',String(open));links.classList.toggle('is-open',open);menu.textContent=open?'Close −':'Menu +';
+  const header = document.querySelector('.fc-header');
+  const home = !!document.querySelector('#pubList');
+  const root = location.pathname.endsWith('/project.html') ? '../' : '';
+  const sections = {about:'Home', research:'Research', pubs:'Publications', presentations:'Talks', news:'News', contact:'Contact'};
+  header.innerHTML = `
+    <a class="crest" href="${root}index.html" aria-label="Alberto Avila Jiménez home">
+      <svg viewBox="0 0 48 54" fill="none" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="2" d="M3 3h42v25q0 14-21 23Q3 42 3 28Z"/>
+        <path fill="currentColor" d="M5 32 18 12h6l-1 14-5 7 1-14-8 13Zm14 0 13-20h6l-1 20h-6l1-13-8 13Z"/>
+        <path fill="#8effce" d="M17 37h15l-3 3H14Z"/>
+      </svg>
+    </a>
+    <nav aria-label="Main navigation" id="fc-nav">
+      ${Object.entries(sections).map(([key,label])=>`<a href="${home?'':root+'index.html'}#${key}">${label}</a>`).join('')}
+      <a href="${root}projects.html">Projects</a>
+    </nav>
+    <a class="fc-cv" href="${root}files/PDFs/Avila-Master.pdf">
+      <svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h6"/></svg>CV ↗
+    </a>`;
+  const links = [...header.querySelectorAll('nav a')];
+  const screens = [...document.querySelectorAll('main > section')];
+  function show(){
+    const id = location.hash.slice(1);
+    const tab = !home ? 'projects' : screens.find(s=>s.id===id)?.dataset.tab || (Object.hasOwn(sections,id) ? id : 'about');
+    const active = links.find(a=>a.hash==='#'+tab) || links.at(-1);
+    links.forEach(a=>a.removeAttribute('aria-current'));
+    active.setAttribute('aria-current','page');
+    const nav = active.parentElement;
+    nav.scrollLeft = active.offsetLeft - (nav.clientWidth-active.offsetWidth)/2;
+    if(!home) return;
+    screens.forEach(s=>s.hidden=(s.dataset.tab || s.id)!==tab);
+    if (id==='collaborators' || id==='teaching') document.getElementById(id).scrollIntoView();
+    else window.scrollTo(0,0);
+  }
+  show();
+  if(home) document.querySelector('.skip-link').addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector('main').focus();
   });
-  links.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
-  document.getElementById('modeToggle').addEventListener('click',()=>{
-    const current=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-    const next=current==='dark'?'light':'dark';document.documentElement.dataset.theme=next;
-    try{localStorage.setItem('theme',next);}catch(_){}
+  if(home) addEventListener('hashchange',()=>{
+    show();
+    if(!header.contains(document.activeElement)) document.querySelector('main').focus({preventScroll:true});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest('input,select,textarea,[contenteditable],.intro-figure')) return;
+    if(!home && !header.contains(e.target)) return;
+    if(e.key==='Escape' && home){location.hash='about';links[0].focus();return;}
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const index=links.indexOf(e.target.closest('nav a') || header.querySelector('[aria-current]'));
+    links[(index+(e.key==='ArrowLeft'?-1:1)+links.length)%links.length].focus();
   });
 })();

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 560">
+ <defs>
+  <radialGradient id="halo">
+   <stop stop-color="#e6fffc"/><stop offset=".38" stop-color="#65fff9" stop-opacity=".85"/><stop offset=".7" stop-color="#1cb7f3" stop-opacity=".33"/><stop offset="1" stop-color="#00b8fe" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="light">
+   <stop stop-color="white"/><stop offset=".1" stop-color="#f3fffe"/><stop offset=".32" stop-color="#94ffef" stop-opacity=".65"/><stop offset="1" stop-color="#56f9fe" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sky" x2="1" y2=".45">
+   <stop stop-color="#cdfbff"/><stop offset=".18" stop-color="#37ddeb"/><stop offset=".55" stop-color="#a8fff8"/><stop offset=".88" stop-color="#fbffff"/><stop offset="1" stop-color="#92e6ff"/>
+  </linearGradient>
+  <linearGradient id="glass" x1=".15" y1="0" x2=".8" y2="1">
+   <stop stop-color="#78ffef"/><stop offset=".12" stop-color="#0ca8c6"/><stop offset=".42" stop-color="#015872"/><stop offset=".7" stop-color="#011f42"/><stop offset=".88" stop-color="#005882"/><stop offset="1" stop-color="#55fedd"/>
+  </linearGradient>
+  <linearGradient id="prism" x1="0" y1=".78" x2="1" y2=".15">
+   <stop stop-color="#326ec4"/><stop offset=".18" stop-color="#092764"/><stop offset=".59" stop-color="#061a4b"/><stop offset=".86" stop-color="#555ec6"/><stop offset="1" stop-color="#c3e6ff"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2=".45" y2="1">
+   <stop stop-color="white"/><stop offset=".24" stop-color="#94fffb"/><stop offset=".42" stop-color="#ecffff"/><stop offset=".73" stop-color="#5eb2ed"/><stop offset="1" stop-color="#acfff9"/>
+  </linearGradient>
+  <linearGradient id="ice" x1=".16" y1="0" x2=".87" y2="1">
+   <stop stop-color="white" stop-opacity=".8"/><stop offset=".36" stop-color="#b0ffff" stop-opacity=".05"/><stop offset=".37" stop-color="#101659" stop-opacity=".5"/><stop offset=".66" stop-color="#31ecff" stop-opacity=".2"/><stop offset="1" stop-color="#9fffff"/>
+  </linearGradient>
+  <linearGradient id="ring">
+   <stop stop-color="#96fff9" stop-opacity="0"/><stop offset=".25" stop-color="#cafaff"/><stop offset=".42" stop-color="#56fff5" stop-opacity=".08"/><stop offset=".71" stop-color="#a9a7ff" stop-opacity=".24"/><stop offset=".96" stop-color="#91feff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <g id="flare">
+   <circle r="48" fill="url(#light)"/>
+   <ellipse rx="88" ry="2.2" fill="url(#light)"/>
+   <path fill="#fff" d="M-26 0Q0-1-1-20Q1-1 26 0Q1 1 1 20Q0 1-26 0"/>
+  </g>
+  <g id="block" stroke-linejoin="round">
+   <path fill="url(#prism)" d="M0 0L54-31V31L0 62Z"/>
+   <path fill="url(#glass)" d="M0 0L-54-31V31L0 62Z"/>
+   <path fill="url(#sky)" d="M0 0L-54-31L0-62L54-31Z"/>
+   <path fill="url(#ice)" d="M-54 31L0 1L54 31L0 62Z" opacity=".56"/>
+   <path fill="#e4fbff" opacity=".22" d="M52-29L2 42V8L13-7ZM52-14L2 51V47L52-22Z"/>
+   <path fill="#6dffeb" opacity=".22" d="M-53-29L-6-2L-52 12ZM-51 26L-48 15L-3-1Z"/>
+   <path fill="url(#ice)" d="M-47-31L0-57L47-31L0-5Z"/>
+   <path fill="#fff" opacity=".6" d="M-47-31L0-57L28-41L-27-20Z"/>
+   <path fill="none" stroke="#9dfffe" stroke-width=".8" opacity=".52" d="M-48-22V28L-5 52V3ZM48-22V28L5 52V3ZM-42-31L0-55L42-31L0-7Z"/>
+   <path fill="none" stroke="url(#rim)" stroke-width="2.4" d="M-54-31L0-62L54-31V31L0 62L-54 31ZM-54-31L0 0L54-31M0 0V62"/>
+   <path fill="#fff" d="M-54-31L0-4L54-31L1 2L0 32L-2 2ZM-54-12V-31L-29-45L-51-29ZM54 9V31L39 39L51 29Z"/>
+  </g>
+  <g id="jade"><use xlink:href="#block"/><path d="M-54-31L0-62L54-31V31L0 62L-54 31Z" fill="#47ffd3" opacity=".49" style="mix-blend-mode:screen"/></g>
+  <g id="violet"><use xlink:href="#block"/><path d="M-54-31L0-62L54-31V31L0 62L-54 31Z" fill="#9961ff" opacity=".52" style="mix-blend-mode:screen"/></g>
+  <g id="dust" fill="#affffb">
+   <circle cx="32" cy="9" r="1.8"/><circle cx="61" cy="28" r="1"/><circle cx="14" cy="74" r="1.6"/>
+   <circle cx="116" cy="18" r="2.4"/><circle cx="30" cy="116" r=".9"/><circle cx="65" cy="138" r="1.5"/>
+   <circle cx="120" cy="83" r="1.3"/><circle cx="54" cy="47" r="2.2"/><circle cx="85" cy="48" r=".7"/>
+   <path d="M71 87l5-6-2 7ZM12 42l3-5-1 6ZM134 54l4-8-1 7Z"/>
+  </g>
+ </defs>
+ <ellipse cx="300" cy="273" rx="300" ry="274" fill="url(#halo)"/>
+ <g opacity=".7">
+  <use xlink:href="#dust" transform="translate(110 76) rotate(10)"/><use xlink:href="#dust" transform="translate(348 22) rotate(22)"/>
+  <use xlink:href="#dust" transform="translate(28 220)"/><use xlink:href="#dust" transform="translate(124 365) rotate(-10)"/>
+  <use xlink:href="#dust" transform="translate(414 290) rotate(25)"/><use xlink:href="#dust" transform="translate(386 447) rotate(130)"/>
+  <use xlink:href="#dust" transform="translate(430 126)"/>
+ </g>
+ <g transform="translate(300 280) rotate(-12)">
+  <g fill="none" stroke="url(#ring)" transform="rotate(-14)">
+   <ellipse rx="289" ry="112" stroke-width="1.5"/><ellipse rx="274" ry="129" stroke-width="1" stroke-dasharray="30 6 2 6 2 90"/>
+  </g>
+  <use xlink:href="#jade" transform="translate(-190 -93) scale(.32) rotate(14)"/>
+  <use xlink:href="#violet" transform="translate(212 -84) scale(.46) rotate(27)"/>
+  <use xlink:href="#block" transform="translate(-172 146) scale(.4) rotate(-17)"/>
+  <use xlink:href="#jade" transform="translate(170 128) scale(.24) rotate(-22)"/>
+  <use xlink:href="#violet" transform="translate(-105 184) scale(.17) rotate(-14)"/>
+  <use xlink:href="#block" x="0" y="0"/>
+  <use xlink:href="#jade" x="-60" y="34"/><use xlink:href="#block" x="60" y="34"/>
+  <use xlink:href="#block" x="-120" y="68"/><use xlink:href="#block" x="0" y="68"/><use xlink:href="#violet" x="120" y="68"/>
+  <use xlink:href="#block" x="-60" y="102"/><use xlink:href="#block" x="60" y="102"/>
+  <use xlink:href="#jade" x="0" y="147"/>
+  <use xlink:href="#block" x="0" y="-68"/>
+  <use xlink:href="#jade" x="-60" y="-34"/><use xlink:href="#violet" x="60" y="-34"/>
+  <use xlink:href="#jade" x="-132" y="0"/><use xlink:href="#block" x="0" y="0"/><use xlink:href="#block" x="120" y="0"/>
+  <use xlink:href="#block" x="-60" y="34"/><use xlink:href="#block" x="60" y="34"/>
+  <use xlink:href="#flare" transform="translate(0 68) scale(1.4)"/>
+  <use xlink:href="#block" x="0" y="-136"/>
+  <use xlink:href="#block" x="-60" y="-102"/><use xlink:href="#jade" x="60" y="-102"/>
+  <use xlink:href="#block" x="-120" y="-68"/><use xlink:href="#block" x="0" y="-68"/>
+  <use xlink:href="#block" x="-60" y="-34"/>
+  <use xlink:href="#violet" transform="translate(144 -124) rotate(8) scale(.88)"/>
+  <use xlink:href="#jade" transform="translate(65 -212) rotate(-15) scale(.38)"/>
+  <use xlink:href="#flare" transform="translate(-115 -96) scale(.8)"/>
+  <use xlink:href="#flare" transform="translate(64 -102) scale(.68)"/>
+  <use xlink:href="#flare" transform="translate(119 61) scale(.4)"/>
+  <use xlink:href="#flare" transform="translate(-138 0) scale(.32)"/>
+  <path d="M-289 0A289 112 0 0 0 289 0" fill="none" stroke="url(#ring)" stroke-width="2" transform="rotate(-14)"/>
+  <use xlink:href="#flare" transform="translate(-167 122) scale(.32)"/>
+  <use xlink:href="#block" transform="translate(222 43) rotate(16) scale(.23)"/>
+  <use xlink:href="#jade" transform="translate(-209 75) rotate(23) scale(.16)"/>
+ </g>
+</svg>
