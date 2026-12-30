@@ -2,7 +2,7 @@
   const header = document.querySelector('.fc-header');
   const home = !!document.querySelector('#pubList');
   const root = location.pathname.endsWith('/project.html') ? '../' : '';
-  const sections = {about:'Home', research:'Research', pubs:'Publications', presentations:'Talks', news:'News', contact:'Contact'};
+  const sections = {about:'Home', research:'Research', pubs:'Publications', software:'Software', presentations:'Talks', news:'News', contact:'Contact'};
   header.innerHTML = `
     <a class="crest" href="${root}index.html" aria-label="Alberto Avila Jiménez home">
       <svg viewBox="0 0 48 54" fill="none" aria-hidden="true">
@@ -13,12 +13,13 @@
     </a>
     <nav aria-label="Main navigation" id="fc-nav">
       ${Object.entries(sections).map(([key,label])=>`<a href="${home?'':root+'index.html'}#${key}">${label}</a>`).join('')}
-      <a href="${root}projects.html">Projects</a>
+      <a href="${root}projects.html">Side Projects</a>
     </nav>
     <a class="fc-cv" href="${root}files/PDFs/Avila-Master.pdf">
       <svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h6"/></svg>CV ↗
     </a>`;
   const links = [...header.querySelectorAll('nav a')];
+  links.forEach(link=>link.dataset.label=link.textContent);
   const screens = [...document.querySelectorAll('main > section')];
   function show(){
     const id = location.hash.slice(1);

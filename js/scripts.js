@@ -99,3 +99,43 @@ addEventListener('hashchange', scheduleRotation);
 document.addEventListener('visibilitychange', scheduleRotation);
 reducedMotion.addEventListener('change', pauseGallery);
 scheduleRotation();
+
+
+// A small, independent illustration of global motion with fixed obstacles.
+(() => {
+  const board = $('.board');
+  const barriers = [[2,1],[2,2],[5,2],[5,3],[7,1],[3,4]];
+  const start = [[1,1],[4,1],[4,3],[6,2],[7,3],[2,4]];
+  const place = (node,[x,y]) => node.style.transform = `translate(${x*100}%,${y*100}%)`;
+  function add(point,kind) {
+    const node = document.createElement('span');
+    node.className = kind;
+    place(node,point);
+    board.append(node);
+    return node;
+  }
+  barriers.forEach(p=>add(p,'wall'));
+  const tiles = start.map(p=>({node:add(p,'tile'), point:p}));
+  function tilt(index) {
+    const direction = [[-1,0],[0,-1],[0,1],[1,0]][index];
+    if (!direction) {
+      tiles.forEach((tile,i)=>tile.point=start[i]);
+    } else {
+      const [dx,dy] = direction;
+      const occupied = new Set(barriers.map(String));
+      const rank = ({point:[x,y]})=> x*dx+y*dy;
+      // Move the leading edge first so trailing tiles stop against it.
+      for(const tile of [...tiles].sort((a,b)=>rank(b)-rank(a))) {
+        let [x,y] = tile.point;
+        while(x+dx>=0 && x+dx<9 && y+dy>=0 && y+dy<6 && !occupied.has(String([x+dx,y+dy]))) {
+          x+=dx;
+          y+=dy;
+        }
+        tile.point=[x,y];
+        occupied.add(String(tile.point));
+      }
+    }
+    tiles.forEach(tile=>place(tile.node,tile.point));
+  }
+  document.querySelectorAll('.tilt-demo button').forEach((button,i)=>button.onclick=()=>tilt(i));
+})();

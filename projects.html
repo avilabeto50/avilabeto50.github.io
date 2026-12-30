@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Projects — Alberto Avila Jiménez</title>
+  <title>Side Projects — Alberto Avila Jiménez</title>
   <meta name="description"
-    content="Independent coding projects and experiments by Alberto Avila Jiménez." />
+    content="Personal experiments and coursework by Alberto Avila Jiménez." />
   <link rel="icon" href="files/images/logo.png">
   <link rel="stylesheet" href="css/fc.css">
   <link rel="stylesheet" href="css/fc-projects.css">
@@ -17,7 +17,8 @@
   <header class="fc-header"></header>
 
   <main class="project-library">
-    <h1>Projects</h1>
+    <h1>Side Projects</h1>
+    <p class="project-intro">A collection of things I built for fun and for class. For papers and standalone apps, see <a href="index.html#pubs">Publications</a> and <a href="index.html#software">Software</a>.</p>
     <div class="project-filter-bar" id="filterBar" role="group" aria-label="Filter projects by topic">
       <button class="filter-chip active" data-tag="all" aria-pressed="true">All</button>
     </div>
@@ -132,7 +133,7 @@
 
         card.innerHTML = `
           <span class="project-card__year">${p.year || ''}</span>
-          <span class="project-card__category">${p.tags[0]}</span>
+          <span class="project-card__category">${p.kind} · ${p.tags[0]}</span>
           <h2>${p.title}</h2>
           <p>${p.description}</p>
           ${document.getElementById(p.slug) ? `<svg class="diagram" aria-hidden="true" viewBox="0 0 500 170">

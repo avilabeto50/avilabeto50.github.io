@@ -47,18 +47,28 @@ with sync_playwright() as p:
    if not target.exists():broken.append(str(target))
    elif target.name not in [x.name for x in target.parent.iterdir()]:broken.append('CASE: '+str(target))
  assert not broken,broken
+ page.locator('#fc-nav a[href="#software"]').click()
+ tile=page.locator('.board .tile').first
+ start=tile.get_attribute('style')
+ page.get_by_role('button',name="Tilt left").click()
+ assert tile.get_attribute('style')!=start
+ page.get_by_role('button',name="Reset tiles").click()
+ assert tile.get_attribute('style')==start
  page.keyboard.press('Tab')
  page.keyboard.press('Escape')
  page.wait_for_selector('#about')
- for width in [320,390,600,768,1024,1440]:
+ for width in [320,390,601,680,768,831,1024,1440]:
   page.set_viewport_size({'width':width,'height':900})
+  assert page.locator('#fc-nav').evaluate('el=>el.scrollWidth<=el.clientWidth'),width
   for link in page.locator('#fc-nav a').all()[:-1]:
    tab=link.get_attribute('href')
    link.click()
    page.wait_for_selector(tab)
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,tab)
    assert link.get_attribute('aria-current')=='page'
- page.locator('#fc-nav a').last.click();page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
+ page.locator('#fc-nav a').last.click()
+ page.wait_for_selector('.project-card__category')
+ assert 'Course project' in page.locator('#projectGrid').text_content();page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
  page.screenshot(path='tmp/preview/projects.png',full_page=True)
  page.locator('.project-card').first.click();page.wait_for_selector('#projectContent',state='visible');page.wait_for_timeout(1000)
  page.screenshot(path='tmp/preview/project-detail.png',full_page=True)

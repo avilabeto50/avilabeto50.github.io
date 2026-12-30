@@ -14,6 +14,7 @@
 window.PROJECTS = [
   {
     slug: 'world-cup-predictor',
+    kind: 'Personal project',
     title: 'Betting on the Underdog? Predicting the 2026 World Cup with a Poisson Model',
     description: 'A Poisson attack/defense MLE model for World Cup match outcomes, evaluated against Elo and base-rate baselines, with a calibration analysis that surfaces systematic underdog overconfidence.',
     tags: ['Sports Analytics', 'Poisson MLE', 'Calibration', '2026 World Cup'],
@@ -22,6 +23,7 @@ window.PROJECTS = [
   },
   {
     slug: 'swarm-queues',
+    kind: 'Course project',
     title: 'Descentralized Dynamic Branch Queues for Traffic Manegement in Swarm Foraging',
     description: 'Swarm Robotics aims to study multiple simple robots coordinating to accomplish complex tasks via simple instructions.',
     tags: ['Swarm Robotics', 'ARGoS', 'C++'],

@@ -25,6 +25,8 @@
   margin: 0 0 1rem;
   text-transform: uppercase;
 }
+.project-intro { margin:0 0 1.5rem; max-width:58ch; color:#e7f0fb; text-shadow:0 1px 5px #020915; }
+.project-intro a { color:var(--mint); text-underline-offset:3px; }
 .project-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -109,9 +111,9 @@
 .project-cta span { font-size: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes project-arrival { from { opacity: 0; translate: 15px 0; } }
-  .project-card { animation: project-arrival .26s ease-out backwards; transition: border-color .2s, box-shadow .2s; }
+  .project-card { animation: project-arrival .26s ease-out backwards; transition: transform .24s cubic-bezier(.22,1,.36,1); }
   .diagram { transition: transform .25s ease-out; }
-  .project-card:is(:hover,:focus-visible) .diagram { transform: translateY(-4px) scale(1.035); }
+  .project-card:is(:hover,:focus-visible) .diagram { transform: translateY(-4px); }
 }
 .project-footer {
   margin-top: 2rem;

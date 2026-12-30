@@ -23,7 +23,7 @@
   <main class="project-reader">
   <section class="wrap" style="padding-bottom:0">
     <a href="../projects.html" class="breadcrumb-link">
-      <span aria-hidden="true">←</span> Back to Projects
+      <span aria-hidden="true">←</span> Back to Side Projects
     </a>
   </section>
 
@@ -40,7 +40,7 @@
       <div style="font-size:48px;margin-bottom:16px">⚠️</div>
       <h2 class="h2">Project not found</h2>
       <p class="muted" id="errorMsg">The requested project could not be loaded.</p>
-      <a href="../projects.html" class="btn" style="margin-top:20px;display:inline-flex">← Back to Projects</a>
+      <a href="../projects.html" class="btn" style="margin-top:20px;display:inline-flex">← Back to Side Projects</a>
     </div>
 
     <!-- Rendered content (hidden until loaded) -->
@@ -131,13 +131,13 @@
         // Update page title + meta
         document.title = `${project.title} — Alberto Avila Jiménez`;
         document.querySelector('meta[name="description"]').content =
-          `${project.description} — Independent project by Alberto Avila Jiménez.`;
+          `${project.description} — ${project.kind} by Alberto Avila Jiménez.`;
 
         // Fill meta card
         document.getElementById('metaTitle').textContent = project.title;
         document.getElementById('metaDesc').textContent = project.description;
         if (project.year) {
-          document.getElementById('metaEyebrow').textContent = `Project · ${project.year}`;
+          document.getElementById('metaEyebrow').textContent = `${project.kind} · ${project.year}`;
         }
         const tagsEl = document.getElementById('metaTags');
         project.tags.forEach(t => {
