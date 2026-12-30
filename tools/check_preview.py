@@ -60,13 +60,17 @@ with sync_playwright() as p:
  for width in [320,390,601,680,768,831,1024,1440]:
   page.set_viewport_size({'width':width,'height':900})
   assert page.locator('#fc-nav').evaluate('el=>el.scrollWidth<=el.clientWidth'),width
-  for link in page.locator('#fc-nav a').all()[:-1]:
+  assert page.locator('#fc-nav a').all_text_contents()[-2:]==['Side Projects','Software']
+  for link in page.locator('#fc-nav a[href^="#"]').all():
    tab=link.get_attribute('href')
    link.click()
    page.wait_for_selector(tab)
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,tab)
    assert link.get_attribute('aria-current')=='page'
- page.locator('#fc-nav a').last.click()
+ page.locator('#fc-nav a[data-tab="projects"]').click()
+ page.wait_for_selector('#fc-nav [data-tab="projects"][aria-current]')
+ page.locator('#fc-nav [aria-current]').press('ArrowRight')
+ assert page.locator('#fc-nav a:focus').text_content()=='Software'
  page.wait_for_selector('.project-card__category')
  assert 'Course project' in page.locator('#projectGrid').text_content();page.wait_for_selector('.project-card');assert page.locator('.project-card').count()>0
  page.screenshot(path='tmp/preview/projects.png',full_page=True)

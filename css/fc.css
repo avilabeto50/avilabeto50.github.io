@@ -27,7 +27,8 @@ body.fc::before,body.project-page::before{
 #fc-nav a[aria-current],#fc-nav a:hover{color:white;font-weight:700}
 #fc-nav a[aria-current]::after{content:"";position:absolute;left:100%;top:0;background:#bbff73;width:7px;height:7px;border-radius:50%;box-shadow:0 0 9px #a2ff70a1}
 #fc-nav a:first-child::after{left:3em}
-#fc-nav a:last-child{margin-right:6px;font-size:.88em;border-left:1px solid #fff5;padding-left:1.25em}
+#fc-nav a:last-child{margin-right:6px}
+#fc-nav a[data-tab="projects"]{font-size:.88em;border-left:1px solid #fff5;padding-left:1.25em}
 @media(max-width:1050px){#fc-nav{gap:15px;font-size:15px}}
 @media(max-width:900px){#fc-nav{gap:12px;font-size:14px}}
 .fc-header .fc-cv{display:flex;align-items:center;gap:7px;margin-left:auto;white-space:nowrap;font-weight:600;font-size:.9em}
@@ -131,7 +132,7 @@ body.fc::before,body.project-page::before{
 @media(max-width:670px){
  #fc-nav{display:grid;grid-template-columns:repeat(4,auto);gap:4px 6px;font-size:clamp(12px,3.5vw,14px);overflow:visible}
  #fc-nav a{padding:6px 0;width:max-content}
- #fc-nav a:last-child{border:none;padding:6px 0;font-size:inherit}
+ #fc-nav a[data-tab="projects"]{border:none;padding:6px 0;font-size:inherit}
  #fc-nav a:first-child{padding-right:0;border:none}
  #fc-nav a[aria-current]::after{top:5px;width:5px;height:5px}
  .profile{display:block}

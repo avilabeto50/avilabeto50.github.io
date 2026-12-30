@@ -2,7 +2,7 @@
   const header = document.querySelector('.fc-header');
   const home = !!document.querySelector('#pubList');
   const root = location.pathname.endsWith('/project.html') ? '../' : '';
-  const sections = {about:'Home', research:'Research', pubs:'Publications', software:'Software', presentations:'Talks', news:'News', contact:'Contact'};
+  const sections = {about:'Home', research:'Research', pubs:'Publications', presentations:'Talks', news:'News', contact:'Contact', projects:'Side Projects', software:'Software'};
   header.innerHTML = `
     <a class="crest" href="${root}index.html" aria-label="Alberto Avila Jiménez home">
       <svg viewBox="0 0 48 54" fill="none" aria-hidden="true">
@@ -12,8 +12,10 @@
       </svg>
     </a>
     <nav aria-label="Main navigation" id="fc-nav">
-      ${Object.entries(sections).map(([key,label])=>`<a href="${home?'':root+'index.html'}#${key}">${label}</a>`).join('')}
-      <a href="${root}projects.html">Side Projects</a>
+      ${Object.entries(sections).map(([key,label])=>{
+        const href = key==='projects' ? root+'projects.html' : (home?'':root+'index.html')+'#'+key;
+        return `<a data-tab="${key}" href="${href}">${label}</a>`;
+      }).join('')}
     </nav>
     <a class="fc-cv" href="${root}files/PDFs/Avila-Master.pdf">
       <svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h6"/></svg>CV ↗
@@ -23,8 +25,9 @@
   const screens = [...document.querySelectorAll('main > section')];
   function show(){
     const id = location.hash.slice(1);
-    const tab = !home ? 'projects' : screens.find(s=>s.id===id)?.dataset.tab || (Object.hasOwn(sections,id) ? id : 'about');
-    const active = links.find(a=>a.hash==='#'+tab) || links.at(-1);
+    const screen = screens.find(s=>s.id===id);
+    const tab = !home ? 'projects' : screen?.dataset.tab || screen?.id || 'about';
+    const active = links.find(a=>a.dataset.tab===tab) || links[0];
     links.forEach(a=>a.removeAttribute('aria-current'));
     active.setAttribute('aria-current','page');
     const nav = active.parentElement;
