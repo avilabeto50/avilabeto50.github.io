@@ -1,4 +1,6 @@
 'use strict';
+// Request text presentation on phones that otherwise substitute the emoji.
+const linkArrow = document.body.classList.contains('academic') ? '↗\uFE0E' : '↗';
 const $ = selector => document.querySelector(selector);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function populateYears(selector, items) {
@@ -13,9 +15,9 @@ populateYears('#yearFilter', publications);
 populateYears('#talkYearFilter', presentations);
 let visiblePublications = [];
 function renderPubs() {
-  $('#copyBib').textContent = 'Copy citations ↗';
+  $('#copyBib').textContent = `Copy citations ${linkArrow}`;
   visiblePublications = publications.filter(p => matches(p, $('#yearFilter').value, $('#searchPubs').value.trim().toLowerCase(), ['title','authors','venue'])).sort((a,b) => b.year-a.year);
-  $('#pubList').innerHTML = visiblePublications.map(p => `<article class="publication-row"><div class="paper-year">${p.year}</div><div><h3 class="paper-title"><a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">${escapeHTML(p.title)}</a></h3><p class="paper-authors">${escapeHTML(p.authors)}</p><div class="paper-venue">${escapeHTML(p.venue)}</div><div class="paper-links"><a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">${p.accepted ? 'Acceptance list' : 'Read paper'} ↗</a></div><details class="citation"><summary>BibTeX</summary><pre>${escapeHTML(p.bibtex)}</pre></details></div></article>`).join('') || '<p class="paper-count">No papers match. Try another year or search term.</p>';
+  $('#pubList').innerHTML = visiblePublications.map(p => `<article class="publication-row"><div class="paper-year">${p.year}</div><div><h3 class="paper-title"><a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">${escapeHTML(p.title)}</a></h3><p class="paper-authors">${escapeHTML(p.authors)}</p><div class="paper-venue">${escapeHTML(p.venue)}</div><div class="paper-links"><a href="${escapeHTML(p.url)}" target="_blank" rel="noopener">${p.accepted ? 'Acceptance list' : 'Read paper'} ${linkArrow}</a></div><details class="citation"><summary>BibTeX</summary><pre>${escapeHTML(p.bibtex)}</pre></details></div></article>`).join('') || '<p class="paper-count">No papers match. Try another year or search term.</p>';
   $('#pubStatus').textContent = `${visiblePublications.length} publications shown.`;
 }
 $('#yearFilter').addEventListener('change', renderPubs);
@@ -30,7 +32,7 @@ $('#copyBib').addEventListener('click', async () => {
 });
 function renderTalks() {
   const items = presentations.filter(p => matches(p, $('#talkYearFilter').value, $('#searchTalks').value.trim().toLowerCase(), ['title','event','kind'])).sort((a,b) => b.year-a.year);
-  $('#talkList').innerHTML = items.map(p => `<article class="publication-row"><div class="paper-year">${p.year}</div><div><h3 class="paper-title">${escapeHTML(p.title)}</h3><div class="paper-venue">${escapeHTML(p.kind)} · ${escapeHTML(p.event)}</div><div class="paper-links">${p.pdf ? `<a href="${escapeHTML(p.pdf)}" target="_blank" rel="noopener">${p.pdf.endsWith('.svg') ? 'View poster' : 'PDF'} ↗</a>` : ''}${p.pptx ? `<a href="${escapeHTML(p.pptx)}" target="_blank" rel="noopener">Slides ↗</a>` : ''}</div></div></article>`).join('') || '<p class="paper-count">No talks match. Try another year or search term.</p>';
+  $('#talkList').innerHTML = items.map(p => `<article class="publication-row"><div class="paper-year">${p.year}</div><div><h3 class="paper-title">${escapeHTML(p.title)}</h3><div class="paper-venue">${escapeHTML(p.kind)} · ${escapeHTML(p.event)}</div><div class="paper-links">${p.pdf ? `<a href="${escapeHTML(p.pdf)}" target="_blank" rel="noopener">${p.pdf.endsWith('.svg') ? 'View poster' : 'PDF'} ${linkArrow}</a>` : ''}${p.pptx ? `<a href="${escapeHTML(p.pptx)}" target="_blank" rel="noopener">Slides ${linkArrow}</a>` : ''}</div></div></article>`).join('') || '<p class="paper-count">No talks match. Try another year or search term.</p>';
   $('#talkStatus').textContent = `${items.length} talks and posters shown.`;
 }
 $('#talkYearFilter').addEventListener('change', renderTalks);
