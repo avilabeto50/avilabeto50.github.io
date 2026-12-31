@@ -5,10 +5,15 @@
   const sections = {about:'Home', research:'Research', pubs:'Publications', presentations:'Talks', news:'News', contact:'Contact', projects:'Side Projects', software:'Software'};
   header.innerHTML = `
     <a class="crest" href="${root}fc.html" aria-label="Alberto Avila Jiménez home">
-      <svg viewBox="0 0 48 54" fill="none" aria-hidden="true">
-        <path stroke="currentColor" stroke-width="2" d="M3 3h42v25q0 14-21 23Q3 42 3 28Z"/>
-        <path fill="currentColor" d="M5 32 18 12h6l-1 14-5 7 1-14-8 13Zm14 0 13-20h6l-1 20h-6l1-13-8 13Z"/>
-        <path fill="#8effce" d="M17 37h15l-3 3H14Z"/>
+      <svg viewBox="0 0 60 62" fill="none" aria-hidden="true">
+        <path d="M4 16V6L30 3l26 3v10M5 39Q9 51 30 59Q51 51 55 39"
+              stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        <g transform="translate(3 0) skewX(-6)" fill="currentColor" fill-rule="evenodd">
+          <path d="M2 36 9 16h6l6 20h-5l-1-4H8l-1.3 4Zm7.2-8h4.7l-2.2-7.5Z"/>
+          <path d="M22 36 29 16h6l6 20h-5l-1-4h-7l-1.3 4Zm7.2-8h4.7l-2.2-7.5Z"/>
+          <path fill="#8effce" d="M45 16h12v13c0 5-3 7.6-7.5 7.6S42 34 42 29h5c0 2.2.8 3.2 2.6 3.2S52 31 52 29v-9h-7Z"/>
+        </g>
+        <path fill="#8effce" d="M18 42h24l-5 4H23Z"/>
       </svg>
     </a>
     <div class="phone-links">
