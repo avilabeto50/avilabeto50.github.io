@@ -66,7 +66,7 @@ body.fc::before,body.project-page::before{
 .intro-figure button{border:1px solid #fff6;background:#07112099;border-radius:24px;min-width:34px;height:34px;padding:0 8px}
 .intro-figure button:not(.rotate){font-size:18px}
 .intro-figure button:hover{background:white;color:black}
-.spotlight{display:flex;flex-direction:column;padding:var(--pad) 8% 7%;background:radial-gradient(ellipse at 80% 75%,#0d828777,transparent 57%),linear-gradient(160deg,#070d18 10%,#082434 54%,#044952 78%,#061520);border:1px solid #b9eaff33}
+.spotlight{display:flex;flex-direction:column;padding:var(--pad) 8% 7%;background:linear-gradient(150deg,#091320 8%,#152c41 65%,#101d31);border:1px solid #b9eaff33}
 .spotlight img{contain:size;height:0;flex:1;min-height:130px;object-fit:contain;width:100%;transition:transform .32s}
 .spotlight:hover img{transform:translateY(-5px)}
 .fc .spotlight h2{font-size:clamp(21px,1.88vw,33px);letter-spacing:-.025em;line-height:1.14;margin:.6em 0 .45em}
