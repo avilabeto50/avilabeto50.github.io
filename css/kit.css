@@ -1,0 +1,91 @@
+/* Shared theme controls */
+.nav__links .kit-switch,#fc-nav .kit-switch {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;min-width:34px;padding:0;text-decoration:none;
+}
+.nav__links .kit-switch img {display:block}
+#fc-nav .kit-switch {font-size:.85em;color:var(--mint);font-weight:600}
+#fc-nav .kit-switch::before {display:none}
+@media(min-width:761px) and (max-width:1050px) {
+ .academic .nav{gap:12px;padding-inline:2vw}
+ .academic .nav__links{gap:1.4vw}
+ .academic .nav-projects{padding-left:1vw!important}
+}
+@media(min-width:671px) and (max-width:1120px) {
+ #fc-nav{gap:1.45vw;font-size:clamp(13px,1.55vw,16px)}
+ #fc-nav a:first-child{padding-right:1.45vw}
+ .fc-header{width:95%;gap:12px}
+}
+@media(max-width:670px){
+ #fc-nav .kit-switch{grid-column:1/-1;font-size:15px;min-height:44px}
+}
+.kick {
+ position:fixed;bottom:max(24px,env(safe-area-inset-bottom));right:clamp(14px,2.5vw,42px);
+ display:flex;align-items:center;z-index:1000;pointer-events:none;
+ font:15px/1.35 "Segoe UI",Arial,sans-serif;color:white;
+}
+.kick-ball {width:54px;height:54px;position:relative;z-index:1;margin-right:-22px}
+.kick-ball img {display:block;filter:drop-shadow(0 5px 4px #0209144d)}
+.kick-panel {
+ background:linear-gradient(120deg,#102c3b,#0b1626);border:1px solid #8fd3cb80;
+ padding:16px 19px 12px 35px;border-radius:14px;
+ box-shadow:0 10px 35px #0003;pointer-events:auto;
+}
+.kick-panel strong{display:block;font-size:1em;color:white}
+.kick-panel div{display:flex;align-items:center;gap:12px;margin-top:7px}
+.kick-panel a,.kick-panel button {
+ display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+ min-height:40px;border:0;font:600 14px/1.25 "Segoe UI",Arial,sans-serif;
+ padding:0 8px;text-decoration:none;border-radius:7px;
+}
+.kick-panel a {background:linear-gradient(105deg,#acf6ef,#ece7ff);color:#081321;padding:0 14px}
+.kick-panel button {background:transparent;color:#e0ebf1}
+.kick-panel button:hover {background:#ffffff1a}
+.kick-panel a:hover{background:white;color:#081321}
+.kick :focus-visible {outline:2px solid #9affe0;outline-offset:3px}
+@media(max-width:460px){
+ .kick{bottom:calc(12px + env(safe-area-inset-bottom));right:12px;max-width:calc(100vw - 24px)}
+ .kick-panel{padding:14px 14px 10px 32px}
+ .kick-panel a,.kick-panel button{min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition { navigation:auto }
+ ::view-transition-group(root){animation-duration:.28s}
+ .kick-ball {animation:travel .95s cubic-bezier(.14,.54,.46,1) both}
+ .kick-ball img {animation:bounce .95s both,spin .95s cubic-bezier(.14,.54,.46,1) both}
+ .kick-panel {transform-origin:left center;animation:unfold .34s .86s cubic-bezier(.18,.85,.35,1) both}
+ @keyframes travel {from{transform:translateX(-105vw)}to{transform:translateX(0)}}
+ @keyframes spin {from{rotate:-610deg}to{rotate:0deg}}
+ @keyframes bounce {
+   0%{transform:translateY(8px);animation-timing-function:ease-out}
+   25%{transform:translateY(-24vh);animation-timing-function:ease-in}
+   54%{transform:translateY(0);animation-timing-function:ease-out}
+   71%{transform:translateY(-5vh);animation-timing-function:ease-in}
+   85%{transform:translateY(0);animation-timing-function:ease-out}
+   92%{transform:translateY(-6px);animation-timing-function:ease-in}
+   100%{transform:translateY(0)}
+ }
+ @keyframes unfold {
+   from{visibility:hidden;opacity:0;clip-path:inset(0 100% 0 0 round 14px)}
+   to{visibility:visible;opacity:1;clip-path:inset(0 round 14px)}
+ }
+}
+@media print {.kick,.kit-switch{display:none!important}}
+
+
+.academic .photo-track picture{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.academic .photo-track picture img{object-position:center}
+@media(max-width:670px){
+ .me-on-pyramid{--backdrop:url(../files/images/display/me-on-pyramid-640.jpg?v=orientation)}
+ .me-under-pyramid{--backdrop:url(../files/images/display/me-under-pyramid-640.jpg?v=orientation)}
+ .me-at-stadium{--backdrop:url(../files/images/display/me-at-stadium-640.jpg)}
+ .portrait-slide{position:relative;overflow:hidden}
+ .portrait-slide::before{content:"";position:absolute;inset:-18px;background:var(--backdrop) center/cover;filter:blur(14px) brightness(.65)}
+ .portrait-slide img{position:relative;object-fit:contain}
+}
+@media(max-width:760px){
+ .academic .intro{padding-block:2rem 1rem;gap:1.5rem}
+ .academic .intro-actions{gap:1rem}
+ .academic .tilt-demo button{min-width:min(44px,13vw)}
+ .academic .nav__links .kit-switch::after{content:"EAFC theme"}
+}

@@ -52,7 +52,7 @@ const track = $('.photo-track');
 const rotation = $('.rotate');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const total = track.children.length;
-let playing = false;
+let playing = document.body.classList.contains('academic') && !reducedMotion.matches;
 let timer;
 let hovering = false;
 const currentPhoto = () => Math.round(track.scrollLeft / track.clientWidth);

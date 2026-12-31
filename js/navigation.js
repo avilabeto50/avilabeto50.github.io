@@ -1,10 +1,10 @@
 (() => {
   const header = document.querySelector('.fc-header');
   const home = !!document.querySelector('#pubList');
-  const root = location.pathname.endsWith('/project.html') ? '../' : '';
+  const root = /\/fc-project(?:\.html)?$/.test(location.pathname) ? '../' : '';
   const sections = {about:'Home', research:'Research', pubs:'Publications', presentations:'Talks', news:'News', contact:'Contact', projects:'Side Projects', software:'Software'};
   header.innerHTML = `
-    <a class="crest" href="${root}index.html" aria-label="Alberto Avila Jiménez home">
+    <a class="crest" href="${root}fc.html" aria-label="Alberto Avila Jiménez home">
       <svg viewBox="0 0 48 54" fill="none" aria-hidden="true">
         <path stroke="currentColor" stroke-width="2" d="M3 3h42v25q0 14-21 23Q3 42 3 28Z"/>
         <path fill="currentColor" d="M5 32 18 12h6l-1 14-5 7 1-14-8 13Zm14 0 13-20h6l-1 20h-6l1-13-8 13Z"/>
@@ -12,8 +12,8 @@
       </svg>
     </a>
     <div class="phone-links">
-      <a href="${home?'':root+'index.html'}#research">Research</a>
-      <a href="${home?'':root+'index.html'}#pubs">Publications</a>
+      <a href="${home?'':root+'fc.html'}#research">Research</a>
+      <a href="${home?'':root+'fc.html'}#pubs">Publications</a>
     </div>
     <button class="nav-toggle" aria-label="Menu" aria-controls="fc-nav" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -22,7 +22,7 @@
     </button>
     <nav aria-label="Main navigation" id="fc-nav">
       ${Object.entries(sections).map(([key,label])=>{
-        const href = key==='projects' ? root+'projects.html' : (home?'':root+'index.html')+'#'+key;
+        const href = key==='projects' ? root+'fc-projects.html' : (home?'':root+'fc.html')+'#'+key;
         return `<a data-tab="${key}" href="${href}">${label}</a>`;
       }).join('')}
     </nav>
