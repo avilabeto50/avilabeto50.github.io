@@ -1,253 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Alberto Avila Jiménez — PhD Student @ UTRGV</title>
-  <meta name="description"
-    content="Academic homepage of Alberto Avila Jiménez — PhD student in Computer Science at UTRGV. Research: theoretical CS, molecular/chemical computation, self‑assembly." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=JetBrains+Mono:wght@400;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="files/images/logo.png"><title>Alberto Avila Jiménez — Research &amp; Publications</title>
+<meta name="description" content="Alberto Avila Jiménez, PhD candidate in Computer Science at UTRGV. Molecular computation, algorithmic self-assembly, and complexity theory.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/editorial.css?v=compact">
+<script src="js/theme.js"></script><script src="js/editorial-nav.js" defer></script><script src="js/academic-data.js?v=itcs27" defer></script><script src="js/scripts.js" defer></script>
+<link rel="stylesheet" href="css/software.css">
+<link rel="stylesheet" href="css/kit.css">
+<script src="js/kit.js" defer></script>
 </head>
+<body class="academic">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Main navigation">
+<a class="wordmark" href="index.html">Alberto Avila Jiménez<span>COMPUTER SCIENCE · UTRGV</span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="navLinks">Menu +</button>
+<div class="nav__links" id="navLinks"><a href="#research">Research</a><a href="#pubs">Publications</a><a href="#presentations">Talks</a><a href="#contact">Contact</a><a class="nav-projects" href="projects.html">Side Projects ↗&#xFE0E;</a><a href="#software">Software</a><button id="modeToggle" class="theme-control" aria-label="Switch color theme">◐</button></div>
+</nav></header>
+<main id="main">
+<section id="about" class="editorial-wrap intro">
+<div class="intro-copy"><p class="kicker">THEORETICAL COMPUTER SCIENCE</p><h1>Alberto<br>Avila Jiménez<span class="name-period">.</span></h1><p class="intro-role">PhD candidate at The University of Texas Rio Grande Valley</p>
+<p class="intro-bio">I study computation beyond the conventional computer: how molecules, self-assembling systems, and robot swarms compute, and where their limits lie.</p>
+<p class="intro-advisor">Part of the <a href="https://asarg.hackresearch.com/main/">Algorithmic Self-Assembly Research Group</a>,<br>advised by <a href="https://academic.timwylie.com">Tim Wylie</a>.</p>
+<div class="intro-actions"><a class="solid-link" href="#pubs">Explore publications ↓</a><a href="files/PDFs/Avila-Master.pdf">Curriculum vitae ↗&#xFE0E;</a></div></div>
+<figure class="intro-figure" aria-label="Photo gallery" aria-roledescription="carousel">
+  <div class="photo-track" tabindex="0" aria-label="Use left and right arrows to browse photos">
+    <img src="files/images/me-presenting.jpg" decoding="async" srcset="files/images/display/me-presenting-640.jpg 640w, files/images/display/me-presenting-1440.jpg 1440w, files/images/me-presenting.jpg 3000w" sizes="(max-width: 670px) 92vw, 780px" alt="Alberto presenting chemical reaction networks" fetchpriority="high">
+    <picture class="portrait-slide me-on-pyramid">
+      <img src="files/images/me-on-pyramid.jpg" decoding="async" srcset="files/images/display/me-on-pyramid-640.jpg?v=orientation 480w, files/images/display/me-on-pyramid-1440.jpg?v=orientation 1080w, files/images/me-on-pyramid.jpg 3000w" sizes="(max-width: 670px) 92vw, 780px" alt="Alberto on a pyramid" loading="lazy">
+    </picture>
+    <img src="files/images/me-at-observatory.jpg" decoding="async" srcset="files/images/display/me-at-observatory-640.jpg?v=orientation 640w, files/images/display/me-at-observatory-1440.jpg?v=orientation 1440w, files/images/me-at-observatory.jpg 4000w" sizes="(max-width: 670px) 92vw, 780px" alt="Alberto at the observatory" loading="lazy">
+    <picture class="portrait-slide me-at-stadium">
+      <img src="files/images/me-at-stadium.jpg" decoding="async" srcset="files/images/display/me-at-stadium-640.jpg 640w, files/images/display/me-at-stadium-1440.jpg 1440w, files/images/me-at-stadium.jpg 3840w" sizes="(max-width: 670px) 92vw, 580px" alt="Alberto at the stadium" loading="lazy">
+    </picture>
+    <img src="files/images/me-happy.jpg" decoding="async" srcset="files/images/display/me-happy-640.jpg 640w, files/images/display/me-happy-1440.jpg 1440w, files/images/me-happy.jpg 4608w" sizes="(max-width: 670px) 92vw, 780px" alt="Alberto smiling" loading="lazy">
+    <img src="files/images/me-at-stadium-2.jpg" decoding="async" srcset="files/images/display/me-at-stadium-2-640.jpg 640w, files/images/display/me-at-stadium-2-1440.jpg 1440w, files/images/me-at-stadium-2.jpg 3456w" sizes="(max-width: 670px) 92vw, 580px" alt="Alberto at a soccer stadium" loading="lazy">
+    <picture class="portrait-slide me-under-pyramid">
+      <img src="files/images/me-under-pyramid.jpg" decoding="async" srcset="files/images/display/me-under-pyramid-640.jpg?v=orientation 480w, files/images/display/me-under-pyramid-1440.jpg?v=orientation 1080w, files/images/me-under-pyramid.jpg 3000w" sizes="(max-width: 670px) 92vw, 780px" alt="Alberto at the foot of a pyramid" loading="lazy">
+    </picture>
+  </div>
+  <figcaption>
+    <span class="photo-count" aria-live="off">01 / 07</span>
+    <button class="rotate" type="button">Pause</button>
+    <button class="previous" type="button" aria-label="Previous photo">←</button>
+    <button class="next" type="button" aria-label="Next photo">→</button>
+  </figcaption>
+</figure>
+</section>
+<section id="research" class="editorial-wrap research-strip" aria-labelledby="research-heading"><div><p class="kicker">01 / RESEARCH</p><h2 id="research-heading">Research interests</h2></div><div class="research-topics"><div><h3>Molecular computation</h3><p>Chemical reaction networks, DNA computing, and thermodynamic binding networks.</p></div><div><h3>Collective motion</h3><p>Uniform control of robot swarms, motion planning, and computation with slidable tiles.</p></div><div><h3>Complexity &amp; self-assembly</h3><p>Simulation, reachability, and the computational power of unconventional models.</p></div></div></section>
+<section id="pubs" class="editorial-wrap section-block" aria-labelledby="publications-heading"><div class="section-heading"><div><p class="kicker">02 / WRITING</p><h2 id="publications-heading">Publications</h2></div><p>Research papers &amp; proceedings<br><span class="subtle">2024 — 2027</span></p></div>
+<div class="pub-controls"><label class="filter-label">Year<select id="yearFilter"><option value="all">All years</option></select></label><label class="search-label"><span class="sr-only">Search publications</span><input type="search" id="searchPubs" placeholder="Search papers, authors, venues…"></label><button id="copyBib" class="text-button">Copy citations ↗&#xFE0E;</button></div><p id="pubStatus" class="sr-only" role="status"></p><div id="pubList"></div><noscript><p>Enable JavaScript for filters and citations, or <a href="files/PDFs/Avila-Master.pdf">read my CV</a>.</p></noscript></section>
+<section id="news" class="news-band" aria-labelledby="news-heading"><div class="editorial-wrap news-layout"><div><p class="kicker">FROM THE NOTEBOOK</p><h2 id="news-heading">Recently</h2></div><div><ul id="newsList" class="news-rows"></ul><details class="news-archive"><summary>Earlier updates</summary><ul id="newsArchive" class="news-rows"></ul></details></div></div></section>
+<section id="presentations" class="editorial-wrap section-block" aria-labelledby="talks-heading"><div class="section-heading"><div><p class="kicker">03 / PRESENTATIONS</p><h2 id="talks-heading">Talks &amp; posters</h2></div></div><div class="pub-controls"><label class="filter-label">Year<select id="talkYearFilter"><option value="all">All years</option></select></label><label class="search-label"><span class="sr-only">Search talks and posters</span><input type="search" id="searchTalks" placeholder="Search talks, events, locations…"></label></div><p id="talkStatus" class="sr-only" role="status"></p><div id="talkList"></div></section>
+<section id="collaborators" class="editorial-wrap colleagues" aria-labelledby="colleague-title">
+  <h2 id="colleague-title">Collaborators</h2>
+  <ul>
+    <li><a href="https://academic.timwylie.com">Tim Wylie</a> <small>Advisor</small></li>
+    <li><a href="https://faculty.utrgv.edu/robert.schweller">Robert Schweller</a></li>
+    <li><a href="https://faculty.utrgv.edu/austin.luchsinger">Austin Luchsinger</a></li>
+    <li>Evan Tomai</li><li>Pablo Santos</li><li>David Barreda</li>
+    <li>Sarah Evans</li><li>Aiden Massie</li><li>Bin Fu</li>
+    <li>Elise Grizzell</li><li>Rachel Anderson</li><li>Timothy Gomez</li>
+    <li>Adrian Salinas</li>
+  </ul>
+</section>
+<section id="teaching" class="editorial-wrap lower-grid section-block"><div><p class="kicker">04 / TEACHING</p><h2>Teaching experience</h2><p>Previously an AP Computer Science Principles instructor at IDEA Edinburg College Preparatory, and a teaching assistant at UTRGV.</p><p class="subtle">Introduction to Computer Science I &amp; II · Software Engineering I · Operating Systems</p><a href="files/PDFs/Avila-Master.pdf">Experience &amp; education in my CV ↗&#xFE0E;</a></div><div class="personal-note"><p class="kicker">PERSONAL</p><h2>Outside the lab</h2><p>Usually watching or playing soccer, at the gym, playing videogames, or spending time with my family.</p><p class="subtle">A good weekend has room for Sunday league.</p></div></section>
+<section id="software" class="editorial-wrap" aria-labelledby="software-heading">
 
-<body>
-  <div class="progress" id="progress"></div>
-  <header class="site-header">
-    <nav class="nav">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">AJ</div>
-        <div>
-          <div class="brand__name">Alberto Avila Jiménez</div>
-          <div class="brand__role">PhD Student · Computer Science · UTRGV</div>
-        </div>
-      </div>
-      <div class="nav__spacer"></div>
-      <div class="nav__links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#pubs">Publications</a>
-        <a href="#presentations">Presentations</a>
-        <a href="#courses">Courses</a>
-        <a href="#news">News</a>
-        <a href="#contact">Contact</a>
-        <a href="projects.html">Projects</a>
-      </div>
-    </nav>
-  </header>
-
-  <!-- ABOUT / BIO -->
-  <section id="about" class="wrap">
-    <div class="hero">
-      <div class="card pad reveal">
-        <div class="eyebrow">About</div>
-        <h1 class="h1">Alberto Avila Jiménez</h1>
-        <p>I'm a PhD student in Computer Science at The University of Texas Rio Grande Valley. My
-          interests include chemical &amp; molecular computation, algorithmic self‑assembly, and complexity in
-          unconventional models. Lately, I've been focused on Thermodynamic Binding Networks, and uniform control of
-          robot swarms. I'm especially excited about
-          questions around simulation, and complexity in these frameworks.
-
-          I'm also increasingly interested in applying my
-          complexity background to quantitative
-          analysis and prediction markets. Check out some cool projects <a href="projects.html">here</a>.</p>
-        <div class="badgebar">
-          <span class="badge">Theoretical CS</span>
-          <span class="badge">CRNs &amp; Self‑Assembly</span>
-          <span class="badge">Complexity</span>
-          <span class="badge">Teaching</span>
-        </div>
-        <div class="cta-bar">
-          <a class="btn" href="#pubs">Publications</a>
-          <a class="btn secondary" href="#contact">Contact</a>
-          <a class="btn secondary" href="files/PDFs/Avila-Master.pdf" target="_blank"
-            rel="noopener">CV (PDF)</a>
-        </div>
-
-        <hr style="border:0; border-top:1px solid var(--border); margin:20px 0 14px">
-
-        <h3 class="h2" style="font-size:16px; margin:0 0 6px">Outside the lab</h3>
-        <p style="margin-top:0">
-          Outside of research, I enjoy <strong>watching and playing soccer</strong>,
-          <strong>playing videogames</strong>, and spending time with my <strong>family</strong>.
-        </p>
-        <ul class="list" style="margin-top:8px">
-          <li><strong>Current favorite games:</strong> Fortnite, EAFC 26</li>
-          <li><strong>Weekend routine:</strong> gym + sunday league</li>
-        </ul>
-      </div>
-      <div class="card hero-photo reveal" aria-label="Photo carousel">
-        <div class="carousel" id="heroCarousel">
-          <button class="carousel__btn prev" aria-label="Previous photo" type="button">‹</button>
-          <div class="carousel__track" id="heroTrack">
-            <img src="files/images/me-presenting.jpg" alt="Alberto Avila — photo 1" />
-            <img src="files/images/me-on-pyramid.jpg" alt="Alberto Avila — photo 2" />
-            <img src="files/images/me-at-observatory.jpg" alt="Alberto Avila — photo 3" />
-            <img src="files/images/me-at-stadium.jpg" alt="Alberto Avila — photo 4" />
-            <img src="files/images/me-happy.jpg" alt="Alberto Avila — photo 5" />
-            <img src="files/images/me-at-stadium-2.jpg" alt="Alberto Avila — photo 6" />
-            <img src="files/images/me-under-pyramid.jpg" alt="Alberto Avila — photo 7" />
-          </div>
-          <button class="carousel__btn next" aria-label="Next photo" type="button">›</button>
-          <div class="carousel__dots" id="heroDots" aria-hidden="true"></div>
-        </div>
+  <h2 id="software-heading">Software</h2>
+  <article class="tool">
+    <div>
+      <p class="kicker">Research software</p><h3>Tumble Tiles Web</h3>
+      <p>What can you build when every tile moves in the same direction? Tilt a board to move all the tiles at once, then run a sequence of tilts to see where they end up.</p>
+      <p>Try the four directions here, or open the full simulator to design your own board.</p>
+      <div class="tool-links"><a href="https://avilabeto50.github.io/TumbleTiles-web/static/index.html">Open simulator ↗&#xFE0E;</a>
+      <a href="https://github.com/avilabeto50/TumbleTiles-web">Source on GitHub ↗&#xFE0E;</a></div>
+    </div>
+    <div class="tilt-demo">
+      <div class="board" role="img" aria-label="Illustration of a tile board with fixed barriers"></div>
+      <div role="group" aria-label="Tilt the example board">
+        <button aria-label="Tilt left">←</button><button aria-label="Tilt up">↑</button><button aria-label="Tilt down">↓</button><button aria-label="Tilt right">→</button><button aria-label="Reset tiles">Reset</button>
       </div>
     </div>
-  </section>
-
-  <!-- RESEARCH / INTERESTS -->
-  <section id="research" class="wrap">
-    <div class="grid">
-      <div class="col-span-6">
-        <div class="card pad reveal">
-          <div class="eyebrow">Research Interests</div>
-          <div>
-            <span class="chip">CRNs</span>
-            <span class="chip">Self‑Assembly</span>
-            <span class="chip">Motion Planning</span>
-            <span class="chip">Robot Swarms</span>
-            <span class="chip">Full Tilt</span>
-            <span class="chip">Thermodynamic Binding Networks</span>
-            <span class="chip">DNA Computing</span>
-            <span class="chip">DNA Strand Displacement</span>
-            <span class="chip">Turing Machines</span>
-            <span class="chip">Complexity Theory</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-span-6">
-        <div class="card pad reveal">
-          <div class="eyebrow">Quick Links</div>
-          <ul class="list">
-            <li><a href="https://github.com/avilabeto50" target="_blank" rel="noopener">GitHub — avilabeto50</a></li>
-            <li><a href="mailto:avilabeto50@gmail.com">avilabeto50@gmail.com</a></li>
-            <li><a href="files/PDFs/Avila-Master.pdf" target="_blank" rel="noopener">Curriculum
-                Vitae (PDF)</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PUBLICATIONS -->
-  <section id="pubs" class="wrap">
-    <div class="card pad reveal">
-      <div class="eyebrow">Publications</div>
-      <div class="pub-controls">
-        <select id="yearFilter" class="mode-toggle" aria-label="Filter by year">
-          <option value="all">All years</option>
-        </select>
-        <input id="searchPubs" class="mode-toggle" placeholder="Search title / venue / authors…" />
-        <button class="mode-toggle" id="copyBib">Copy BibTeX of visible</button>
-      </div>
-      <div id="pubList"></div>
-      <div class="hint">Tip: filter by year or search keywords. Click "BibTeX" to expand citation.</div>
-    </div>
-  </section>
-
-  <!-- PRESENTATIONS -->
-  <section id="presentations" class="wrap">
-    <div class="card pad reveal">
-      <div class="eyebrow">Talks &amp; Posters</div>
-      <div class="pub-controls">
-        <select id="talkYearFilter" class="mode-toggle" aria-label="Filter talks by year">
-          <option value="all">All years</option>
-        </select>
-        <input id="searchTalks" class="mode-toggle" placeholder="Search title / event / location…" />
-      </div>
-      <div id="talkList"></div>
-    </div>
-  </section>
-
-  <!-- TEACHING / COURSES -->
-  <section id="courses" class="wrap">
-    <div class="grid">
-      <div class="col-span-6">
-        <div class="card pad reveal">
-          <div class="eyebrow">Relevant Courses</div>
-          <ul class="list">
-            <li><strong>Algorithms &amp; Data Structures</strong> — problem solving, reductions, NP/PSPACE.</li>
-            <li><strong>Automata &amp; Formal Languages</strong> — computation models &amp; limits.</li>
-            <li><strong>Unconventional Computing</strong> — exploring non-traditional models of computation.</li>
-            <li><strong>Swarm Robotics</strong> — studying collective behavior in robotic systems.</li>
-            <li><strong>Intro to Research</strong> — reading groups; paper sprints; LaTeX workflows.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="col-span-6">
-        <div class="card pad reveal">
-          <div class="eyebrow">Collaborators</div>
-          <div>
-            <span class="chip"><a href="https://academic.timwylie.com">Tim Wylie</a> (Advisor)</span>
-            <span class="chip"><a href="https://faculty.utrgv.edu/robert.schweller">Robert Schweller</a></span>
-            <span class="chip"><a href="https://faculty.utrgv.edu/austin.luchsinger">Austin Luchsinger</a></span>
-            <span class="chip">Evan Tomai</span>
-            <span class="chip">Pablo Santos</span>
-            <span class="chip">David Barreda</span>
-            <span class="chip">Sarah Evans</span>
-            <span class="chip">Aiden Massie</span>
-            <span class="chip">Bin Fu</span>
-            <span class="chip">Elise Grizzell</span>
-            <span class="chip">Rachel Anderson</span>
-            <span class="chip">Timothy Gomez</span>
-            <span class="chip">Adrian Salinas</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEWS / UPDATES -->
-  <section id="news" class="wrap">
-    <div class="card pad reveal">
-      <div class="eyebrow">Updates</div>
-      <ul class="list" id="newsList"></ul>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="wrap">
-    <div class="grid">
-      <div class="col-span-12">
-        <div class="card pad reveal">
-          <div class="eyebrow">Contact</div>
-          <p>Best way to reach me is email. I'm happy to talk about research, teaching, or collaboration.</p>
-          <div class="cta-bar">
-            <a class="btn" href="mailto:alberto.avilajimenez01@utrgv.edu">Email</a>
-            <a class="btn secondary" href="https://github.com/avilabeto50" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn secondary" href="files/PDFs/Avila-Master.pdf" target="_blank"
-              rel="noopener">CV</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="color-legend" aria-label="Section color key">
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:var(--pub)"></span> Publications &amp; Projects
-      </span>
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:var(--talk)"></span> Talks &amp; Posters
-      </span>
-      <span class="legend-item">
-        <span class="legend-swatch" style="background:var(--res)"></span> Research &amp; News
-      </span>
-    </div>
-    © <span id="year"></span> Alberto Avila Jiménez.
-  </footer>
-
-  <a id="toTop" class="btn to-top" href="#about" aria-label="Back to top">↑ Top</a>
-
-  <!-- Floating theme toggle — bottom-left, discreet counterpart to back-to-top -->
-  <button class="theme-toggle" id="modeToggle" title="Toggle light/dark theme"
-    aria-label="Toggle light/dark theme">◑</button>
-
-  <script src="js/scripts.js?v=itcs27" defer></script>
-</body>
-
-</html>
+  </article>
+</section>
+<section id="contact" class="editorial-wrap contact-section"><p class="kicker">05 / GET IN TOUCH</p><h2>Let’s talk research.</h2><p>I’m happy to connect about research, teaching, and collaboration.</p><a class="contact-email" href="mailto:alberto.avilajimenez01@utrgv.edu">alberto.avilajimenez01@utrgv.edu ↗&#xFE0E;</a></section>
+</main>
+<footer class="editorial-wrap editorial-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="files/PDFs/Avila-Master.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗&#xFE0E;</a><a href="#about">Back to top ↑</a></div></footer>
+</body></html>

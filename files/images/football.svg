@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <defs>
+  <radialGradient id="shade" cx=".32" cy=".24" r=".77">
+   <stop stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#dae4ef" stop-opacity=".05"/>
+   <stop offset=".85" stop-color="#24344a" stop-opacity=".21"/><stop offset="1" stop-color="#13273b" stop-opacity=".5"/>
+  </radialGradient>
+  <g id="panel" fill="#101924" stroke="#101924" stroke-width="1.3" stroke-linejoin="round">
+   <path d="M50 32 50 17M37 10 24 14M63 10 76 14" fill="none"/>
+   <path d="M50 18 37 10 42 3Q50 1 58 3L63 10Z"/>
+  </g>
+ </defs>
+ <circle cx="50" cy="50" r="48" fill="#fafaf6"/>
+ <path d="M50 31 68 44 61 65 39 65 32 44Z" fill="#101924"/>
+ <use href="#panel"/><use href="#panel" transform="rotate(72 50 50)"/>
+ <use href="#panel" transform="rotate(144 50 50)"/><use href="#panel" transform="rotate(216 50 50)"/>
+ <use href="#panel" transform="rotate(288 50 50)"/>
+ <circle cx="50" cy="50" r="48" fill="url(#shade)" stroke="#13273b" stroke-width="1.5"/>
+</svg>

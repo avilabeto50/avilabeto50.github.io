@@ -23,7 +23,7 @@ jobs:
       - name: Assemble public website only
         run: |
           mkdir _site
-          cp index.html projects.html _site/
+          cp index.html projects.html fc.html fc-projects.html _site/
           cp -r css js files projects _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

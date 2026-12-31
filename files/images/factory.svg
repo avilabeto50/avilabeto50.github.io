@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 560">
+ <defs>
+  <!-- Shared geometry keeps each tile under the same soft overhead light. -->
+  <g id="tile" stroke-linejoin="round">
+   <path fill="currentColor" d="M-54-31L0-62L54-31V31L0 62L-54 31Z"/>
+   <path fill="#fff" opacity=".26" d="M0 0L-54-31L0-62L54-31Z"/>
+   <path fill="#102543" opacity=".25" d="M0 0L-54-31V31L0 62Z"/>
+   <path fill="#102543" opacity=".49" d="M0 0L54-31V31L0 62Z"/>
+   <path stroke="#fff" opacity=".35" stroke-width="1.6" fill="none" d="M-54-31L0 0L54-31M0 0V62"/>
+  </g>
+  <use id="block" xlink:href="#tile" color="#95c7e7"/>
+  <use id="jade" xlink:href="#tile" color="#88d8bf"/>
+  <use id="violet" xlink:href="#tile" color="#c5b7ec"/>
+ </defs>
+ <g transform="translate(300 280) rotate(-12)">
+  <use xlink:href="#jade" transform="translate(-190 -93) scale(.32) rotate(14)"/>
+  <use xlink:href="#violet" transform="translate(212 -84) scale(.46) rotate(27)"/>
+  <use xlink:href="#block" transform="translate(-172 146) scale(.4) rotate(-17)"/>
+  <use xlink:href="#jade" transform="translate(170 128) scale(.24) rotate(-22)"/>
+  <use xlink:href="#violet" transform="translate(-105 184) scale(.17) rotate(-14)"/>
+  <use xlink:href="#block" x="0" y="0"/>
+  <use xlink:href="#jade" x="-60" y="34"/><use xlink:href="#block" x="60" y="34"/>
+  <use xlink:href="#block" x="-120" y="68"/><use xlink:href="#block" x="0" y="68"/><use xlink:href="#violet" x="120" y="68"/>
+  <use xlink:href="#block" x="-60" y="102"/><use xlink:href="#block" x="60" y="102"/>
+  <use xlink:href="#jade" x="0" y="147"/>
+  <use xlink:href="#block" x="0" y="-68"/>
+  <use xlink:href="#jade" x="-60" y="-34"/><use xlink:href="#violet" x="60" y="-34"/>
+  <use xlink:href="#jade" x="-132" y="0"/><use xlink:href="#block" x="0" y="0"/><use xlink:href="#block" x="120" y="0"/>
+  <use xlink:href="#block" x="-60" y="34"/><use xlink:href="#block" x="60" y="34"/>
+  <use xlink:href="#block" x="0" y="-136"/>
+  <use xlink:href="#block" x="-60" y="-102"/><use xlink:href="#jade" x="60" y="-102"/>
+  <use xlink:href="#block" x="-120" y="-68"/><use xlink:href="#block" x="0" y="-68"/>
+  <use xlink:href="#block" x="-60" y="-34"/>
+  <use xlink:href="#violet" transform="translate(144 -124) rotate(8) scale(.88)"/>
+  <use xlink:href="#jade" transform="translate(65 -212) rotate(-15) scale(.38)"/>
+  <use xlink:href="#block" transform="translate(222 43) rotate(16) scale(.23)"/>
+  <use xlink:href="#jade" transform="translate(-209 75) rotate(23) scale(.16)"/>
+ </g>
+</svg>

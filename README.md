@@ -1,34 +1,46 @@
-# Personal Website
+# Alberto Avila Jiménez — academic website
 
-This is a personal website project that showcases information about me, my education, work experience, and publications.
+Research and publications are the focus of the homepage. Independent coding work
+lives in `projects.html` and is intentionally absent from the homepage content.
 
-## Project Structure
+## Branches and hosting
 
-```
-personal-website
-├── css
-│   └── styles.css
-├── js
-│   └── scripts.js
-├── index.html
-└── README.md
-```
+- `main` publishes the editorial homepage and optional FC27 theme to GitHub Pages.
+- `redesign/research-editorial` and `redesign/fc27` preserve the standalone designs.
+- `redesign/combined` contains the combined design with the theme switcher.
+- Main homepage: https://avilabeto50.github.io/
+- Original repository: https://github.com/avilabeto50/personal-portfolio
 
-## Files Description
+Only pushes to `main` deploy; the workflow also rejects manual deployment of other
+branches. The GitHub Pages artifact includes only the public website directories.
+See `deployment/README.md` for the university redirect and migration details.
 
-- **index.html**: The main HTML document for the personal website. It includes sections for "About Me," "Education," "Work," and "Publications," structured with appropriate HTML elements.
+## Local preview
 
-- **css/styles.css**: Contains the styles for the personal website, defining the layout, colors, fonts, and other visual aspects.
+Run `python -m http.server 8765 --bind 127.0.0.1`, then visit
+http://127.0.0.1:8765/. Serve over HTTP so project Markdown/CSV requests work.
+No application build step is required.
 
-- **js/scripts.js**: Includes any JavaScript functionality for the personal website, handling interactivity, animations, or other dynamic features.
+## Editing
 
-## Setup Instructions
+- `index.html`: academic homepage, research, teaching, contact.
+- `js/academic-data.js`: publications, talks, and news.
+- `js/scripts.js`: academic filters, citations, and navigation.
+- `css/editorial.css`: editorial typography, responsive layouts, and shared chrome.
+- `css/styles.css`: underlying theme tokens and project prose components.
+- `js/projects-data.js`: independent project metadata.
+- `files/PDFs/Avila-Master.pdf` is the current CV. Replace it directly with the author's exported PDF.
+- `tools/build_cv.py` and the Markdown in `files/cv/` belong to the older CV.
 
-1. Clone the repository or download the project files.
-2. Open the `index.html` file in a web browser to view the website.
-3. Modify the `css/styles.css` file to change the appearance of the website.
-4. Add any JavaScript functionality in the `js/scripts.js` file as needed.
+## Content review
 
-## License
+ITCS 2027 lists the replication factories paper as accepted. The news date follows the conference notification schedule.
+https://itcs-conf.org/itcs27/itcs2027-accepted.html
 
-This project is open-source and available for anyone to use and modify.
+Publisher records checked:
+- https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2026.14
+- https://link.springer.com/chapter/10.1007/978-3-032-15641-9_22
+
+Verification: publication year/search/empty states, clipboard copying, talk filters,
+case-sensitive local asset paths, mobile menu/Escape, widths from 320 to 1440px,
+light/dark rendering, project listing and report, and visual review of the two-page CV.

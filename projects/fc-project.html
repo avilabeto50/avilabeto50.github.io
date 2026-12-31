@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Title/description updated by JS after slug is resolved -->
+  <title>Project — Alberto Avila Jiménez</title>
+  <meta name="description" content="Independent coding project — Alberto Avila Jiménez" />
+  <link rel="icon" href="../files/images/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/editorial.css?v=compact">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/fc.css">
+  <link rel="stylesheet" href="../css/fc-projects.css">
+  <script src="../js/navigation.js" defer></script>
+<link rel="stylesheet" href="../css/kit.css">
+<script src="../js/kit.js" defer></script>
+</head>
+
+<body class="project-page">
+  <header class="fc-header"></header>
+
+  <div class="progress" id="progress"></div>
+  <main class="project-reader">
+  <section class="wrap" style="padding-bottom:0">
+    <a href="../fc-projects.html" class="breadcrumb-link">
+      <span aria-hidden="true">←</span> Back to Side Projects
+    </a>
+  </section>
+
+  <!-- PROJECT CONTENT -->
+  <section class="wrap" style="padding-top:20px">
+    <!-- Loading state -->
+    <div id="loadingState" class="card pad reveal" style="text-align:center;padding:60px 24px">
+      <div class="prose-spinner" aria-label="Loading…"></div>
+      <p class="muted" style="margin-top:16px">Loading project…</p>
+    </div>
+
+    <!-- Error state (hidden by default) -->
+    <div id="errorState" class="card pad" style="display:none;text-align:center;padding:60px 24px">
+      <div style="font-size:48px;margin-bottom:16px">⚠️</div>
+      <h2 class="h2">Project not found</h2>
+      <p class="muted" id="errorMsg">The requested project could not be loaded.</p>
+      <a href="../fc-projects.html" class="btn" style="margin-top:20px;display:inline-flex">← Back to Side Projects</a>
+    </div>
+
+    <!-- Rendered content (hidden until loaded) -->
+    <div id="projectContent" style="display:none">
+      <!-- Project meta header -->
+      <div class="card pad reveal" id="projectMeta" style="margin-bottom:20px">
+        <div class="project-meta-header">
+          <div>
+            <div class="eyebrow" id="metaEyebrow">Project</div>
+            <h1 class="h1" id="metaTitle" style="margin-bottom:8px"></h1>
+            <p class="muted" id="metaDesc" style="margin:0 0 16px"></p>
+          </div>
+          <div class="project-meta-tags" id="metaTags"></div>
+        </div>
+      </div>
+
+      <!-- Markdown body -->
+      <div class="project-layout">
+        <div class="card pad reveal project-content">
+          <article class="prose" id="markdownBody"></article>
+        </div>
+
+        <!-- Outline Sidebar -->
+        <aside class="project-sidebar reveal" style="display:none" id="projectSidebar">
+          <div class="toc-sticky card pad">
+            <div class="eyebrow" style="margin-bottom: 12px;">Outline</div>
+            <ul id="tocList" class="toc-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  </main>
+  <footer class="project-footer"><span>© <span id="year"></span> Alberto Avila Jiménez</span><div><a href="../files/PDFs/Avila-Master.pdf">CV</a><a href="https://github.com/avilabeto50">GitHub ↗</a><a href="#">Back to top ↑</a></div></footer>
+
+  <a id="toTop" class="btn to-top" href="#" aria-label="Back to top">↑ Top</a>
+
+  <!-- marked.js — client-side markdown renderer (no build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <!-- KaTeX for LaTeX math rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Projects data (path relative to /projects/) -->
+  <script src="../js/projects-data.js?v=original-tex"></script>
+
+  <script src="../js/report.js"></script>
+</body>
+
+</html>
