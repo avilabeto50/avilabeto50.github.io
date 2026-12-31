@@ -158,6 +158,13 @@
 .project-page .to-top { color: white; background: var(--panel-2); }
 @media (max-width: 740px) {
   .project-grid { grid-template-columns: 1fr; }
-  .filter-chip { padding: .65rem .55rem; font-size: .8rem; }
+  .project-library { padding-top: 1.25rem; }
+  .project-intro { background: #071523e8; padding: .8rem; border-radius: 8px; font-size: .94rem; margin-bottom: 1rem; }
+  .filter-chip { min-height: 44px; min-width: 44px; padding: .6rem; font-size: .85rem; background: #101e30; }
+  .project-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .project-reader .prose { font-size: 1rem; line-height: 1.6; }
+  .project-reader .prose pre { max-width: 100%; overflow-x: auto; }
+  .project-reader .prose summary { min-height: 44px; }
+  .project-reader .side-by-side { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
   .project-reader .prose .callout { padding: .85rem; }
 }

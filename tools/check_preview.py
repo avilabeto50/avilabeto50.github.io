@@ -59,11 +59,19 @@ with sync_playwright() as p:
  page.wait_for_selector('#about')
  for width in [320,390,601,680,768,831,1024,1440]:
   page.set_viewport_size({'width':width,'height':900})
+  if width<=670:
+   page.locator('.nav-toggle').click()
+   page.wait_for_selector('#fc-nav')
+   page.keyboard.press('Escape')
+   assert page.locator('#fc-nav').is_hidden()
+   page.locator('.nav-toggle').click()
   assert page.locator('#fc-nav').evaluate('el=>el.scrollWidth<=el.clientWidth'),width
   assert page.locator('#fc-nav a').all_text_contents()[-2:]==['Side Projects','Software']
   for link in page.locator('#fc-nav a[href^="#"]').all():
    tab=link.get_attribute('href')
+   if not link.is_visible(): page.locator('.nav-toggle').click()
    link.click()
+   if width<=670: assert page.locator('#fc-nav').is_hidden()
    page.wait_for_selector(tab)
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,tab)
    assert link.get_attribute('aria-current')=='page'
