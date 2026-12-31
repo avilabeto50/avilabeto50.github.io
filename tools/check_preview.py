@@ -98,9 +98,45 @@ with sync_playwright() as p:
  page.screenshot(path='tmp/preview/projects.png',full_page=True)
  page.locator('.project-card').first.click();page.wait_for_selector('#projectContent',state='visible');page.wait_for_timeout(1000)
  page.screenshot(path='tmp/preview/project-detail.png',full_page=True)
+ for listing in ['projects.html','fc-projects.html']:
+  page.goto(base+'/'+listing)
+  page.wait_for_selector('.project-card[href$="project=pprm"]')
+  page.screenshot(path=f'tmp/preview/{listing[:-5]}-listing.png',full_page=True)
+  page.locator('[data-tag="Swarm Robotics"]').click()
+  assert page.locator('.project-card').count()==2
+  page.locator('.project-card[href$="project=pprm"]').click()
+  page.wait_for_selector('#markdownBody figure img')
+  assert page.locator('#markdownBody figure img').count()==13
+  assert page.locator('#markdownBody .callout.info ol').count()==6
+  assert not page.locator('#markdownBody .callout :is(img,figure,h1,h2,h3,h4,h5,h6)').count()
+  assert not page.locator('#markdownBody .callout li > strong:first-child').count()
+  assert page.locator('#markdownBody .katex-error').count()==0
+  assert page.locator('#markdownBody .katex').count()>=5
+  assert page.locator('#markdownBody a[href^="#ref-"]').evaluate_all(
+   '(links)=>links.every(a=>document.getElementById(a.hash.slice(1)))')
+  page.wait_for_function("Array.from(document.querySelectorAll('figure img')).every(i=>i.naturalWidth>0)")
+  assert page.locator('#markdownBody figure img').evaluate_all(
+   '(images)=>images.every(img=>img.alt && img.closest("a").href===img.src)')
+  assert 'Agya Aboagye-Otchere' in page.locator('#projectMeta').text_content()
+  assert page.locator('#markdownBody a[href="https://github.com/avilabeto50/pPRM-"]').count()==1
+  csv_url=page.locator('#markdownBody a[href$=".csv"]').evaluate('a=>a.href')
+  assert page.request.get(csv_url).body()==Path('files/projects/pprm/prm_timing_results.csv').read_bytes()
+  page.screenshot(path=f'tmp/preview/{listing[:-5]}-pprm.png',full_page=True)
+  figure=page.locator('figure:has(img[src$="/sprm.png"])')
+  start=figure.evaluate('el=>el.previousElementSibling.getBoundingClientRect().top + scrollY')
+  end=figure.evaluate('el=>el.nextElementSibling.getBoundingClientRect().bottom + scrollY')
+  box=figure.bounding_box()
+  page.screenshot(path=f'tmp/preview/{listing[:-5]}-roadmap.png',full_page=True,
+   clip={'x':box['x']-12,'y':start-12,'width':box['width']+24,'height':end-start+24})
+  page.locator('#markdownBody a[href="#ref-5"]').first.click()
+  assert page.url.endswith('#ref-5')
+  page.set_viewport_size({'width':320,'height':800})
+  assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+  assert page.locator('#markdownBody .callout').evaluate_all('(els)=>els.every(e=>e.scrollWidth<=e.clientWidth+1)')
+  page.set_viewport_size({'width':1440,'height':900})
  page.goto(base+'/fc-projects.html')
  page.locator('[data-tag="Swarm Robotics"]').click()
- page.locator('.project-card').click()
+ page.locator('.project-card[href$="project=swarm-queues"]').click()
  page.wait_for_selector('#markdownBody figure img')
  page.wait_for_function("Array.from(document.querySelectorAll('figure img')).every(i=>i.naturalWidth>0)")
  assert page.locator('#markdownBody .callout table tbody tr').count()==9

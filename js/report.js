@@ -40,11 +40,16 @@ if (!slug) {
     // Update page title + meta
     document.title = `${project.title} — Alberto Avila Jiménez`;
     document.querySelector('meta[name="description"]').content =
-      `${project.description} — ${project.kind} by Alberto Avila Jiménez.`;
+      `${project.description} — ${project.kind} by ${project.authors || 'Alberto Avila Jiménez'}.`;
 
     // Fill meta card
     document.getElementById('metaTitle').textContent = project.title;
     document.getElementById('metaDesc').textContent = project.description;
+    if (project.authors) {
+      const byline = document.createElement('p');
+      byline.textContent = project.authors;
+      document.getElementById('metaTitle').after(byline);
+    }
     if (project.year) {
       document.getElementById('metaEyebrow').textContent = `${project.kind} · ${project.year}`;
     }

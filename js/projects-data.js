@@ -10,6 +10,7 @@
 //   tags        â€“ Array of chip labels
 //   mdPath      â€“ Path to the Markdown report file (relative to site root)
 //   year        â€“ (optional) Year label shown on the card
+//   authors      (optional) Team credit for the report
 
 window.PROJECTS = [
   {
@@ -19,6 +20,16 @@ window.PROJECTS = [
     description: 'A Poisson attack/defense MLE model for World Cup match outcomes, evaluated against Elo and base-rate baselines, with a calibration analysis that surfaces systematic underdog overconfidence.',
     tags: ['Sports Analytics', 'Poisson MLE', 'Calibration', '2026 World Cup'],
     mdPath: 'files/projects/Match-predictor/REPORT.md',
+    year: 2026,
+  },
+  {
+    slug: 'pprm',
+    kind: 'Course project',
+    title: 'pPRM — From Robot Arms to Robot Swarms',
+    description: 'How quickly can 50 robots find their way across a crowded room? We tried two ways of planning their routes and timed them on the same obstacle courses.',
+    tags: ['Swarm Robotics', 'Parallel Computing', 'PyTorch'],
+    authors: 'Agya Aboagye-Otchere, Alberto Avila Jiménez, and Octavio Guevara',
+    mdPath: 'files/projects/pprm/REPORT.md',
     year: 2026,
   },
   {

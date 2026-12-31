@@ -176,6 +176,12 @@ section { scroll-margin-top:7rem; }
 .prose .callout caption { text-align:left; padding-bottom:.75rem; }
 .prose .callout pre { margin:0; overflow-x:auto; }
 .prose li[id^="ref-"] { scroll-margin-top:7rem; }
+.prose figure > a:has(img) { display:block; cursor:zoom-in; }
+.prose figure > a img { border-radius:var(--radius); background:white; }
+.prose .compact-figure { max-width:16rem; }
+.prose .figure-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; margin-block:1rem; }
+.prose .figure-pair figure { margin:0; }
+.prose .figure-pair img { aspect-ratio:4/3; object-fit:contain; }
 @media(max-width:1000px) {
   #main > section:not(.intro) { width:calc(100% - 4rem); }
 }
